@@ -140,6 +140,48 @@ bool is_intersecting(Point2D p1, Point2D p2, Point2D p3, Point2D p4) {
     return (cp1 * cp2 < 0) && (cp3 * cp4 < 0);
 }
 
+double compute_parallel_cap(const std::vector<Segment3D>& segs1,
+                            const std::vector<Segment3D>& segs2,
+                            double grid_res) {
+    if (grid_res <= 0.0) return 0.0;
+    const double max_coupling_dist = 5.0 * grid_res;
+    double cap = 0.0;
+    for (const auto& s1 : segs1) {
+        if (s1.p1.l != s1.p2.l) continue;
+        double dx1 = s1.p2.x - s1.p1.x, dy1 = s1.p2.y - s1.p1.y;
+        double len1 = std::hypot(dx1, dy1);
+        if (len1 < 1e-9) continue;
+        double ux1 = dx1 / len1, uy1 = dy1 / len1;
+        double m1x = 0.5 * (s1.p1.x + s1.p2.x), m1y = 0.5 * (s1.p1.y + s1.p2.y);
+        double t1_a = s1.p1.x * ux1 + s1.p1.y * uy1;
+        double t1_b = s1.p2.x * ux1 + s1.p2.y * uy1;
+        double t1_min = std::min(t1_a, t1_b), t1_max = std::max(t1_a, t1_b);
+
+        for (const auto& s2 : segs2) {
+            if (s2.p1.l != s2.p2.l) continue;
+            double dx2 = s2.p2.x - s2.p1.x, dy2 = s2.p2.y - s2.p1.y;
+            double len2 = std::hypot(dx2, dy2);
+            if (len2 < 1e-9) continue;
+            if (std::abs(dx1 * dy2 - dx2 * dy1) >= 1e-3 * len1 * len2) continue;
+
+            double m2x = 0.5 * (s2.p1.x + s2.p2.x), m2y = 0.5 * (s2.p1.y + s2.p2.y);
+            double d1 = std::abs((m2x - m1x) * uy1 - (m2y - m1y) * ux1);
+            double d2 = std::abs((m1x - m2x) * (dy2 / len2) - (m1y - m2y) * (dx2 / len2));
+            double d = 0.5 * (d1 + d2);
+            if (d > max_coupling_dist) continue;
+
+            double t2_a = s2.p1.x * ux1 + s2.p1.y * uy1;
+            double t2_b = s2.p2.x * ux1 + s2.p2.y * uy1;
+            double overlap_len = std::min(t1_max, std::max(t2_a, t2_b))
+                               - std::max(t1_min, std::min(t2_a, t2_b));
+            if (overlap_len > 0.0) {
+                cap += overlap_len * grid_res * (1.0 / std::max(d, grid_res));
+            }
+        }
+    }
+    return cap;
+}
+
 std::vector<std::pair<int, int>> mst(const std::vector<Point2D>& points) {
     int n = static_cast<int>(points.size());
     if (n <= 1) return {};
@@ -180,7 +222,9 @@ std::vector<Point3D> a_star_3d(
     int n_layers = ctx.num_layers;
     auto get_idx = [&](int c, int r, int l) { return l * (cols * rows) + r * cols + c; };
 
-    if (start_c < 0 || start_c >= cols || start_r < 0 || start_r >= rows)
+    if (start_c < 0 || start_c >= cols || start_r < 0 || start_r >= rows ||
+        goal_c < 0 || goal_c >= cols || goal_r < 0 || goal_r >= rows ||
+        start.l < 0 || start.l >= n_layers || goal.l < 0 || goal.l >= n_layers)
         return { start, {start.x + 20000, start.y + 20000, start.l}, goal };
 
     std::vector<double> g_score(cols * rows * n_layers, std::numeric_limits<double>::infinity());
@@ -312,8 +356,14 @@ void manage_grid(std::vector<int>& grid, int cols, int rows, double min_x, doubl
             int c = static_cast<int>(std::round((seg.p1.x - min_x) / res));
             int r = static_cast<int>(std::round((seg.p1.y - min_y) / res));
             if (c >= 0 && c < cols && r >= 0 && r < rows) {
-                grid[0 * (cols * rows) + r * cols + c] = val;
-                grid[1 * (cols * rows) + r * cols + c] = val;
+                int l_min = std::min(seg.p1.l, seg.p2.l);
+                int l_max = std::max(seg.p1.l, seg.p2.l);
+                int n_layers = (cols > 0 && rows > 0) ? static_cast<int>(grid.size()) / (cols * rows) : 0;
+                for (int l = l_min; l <= l_max; ++l) {
+                    if (l >= 0 && l < n_layers) {
+                        grid[l * (cols * rows) + r * cols + c] = val;
+                    }
+                }
             }
         }
     }
@@ -509,24 +559,7 @@ void evaluate(Individual& ind, const Context& ctx, bool do_routing, unsigned eva
     if (ctx.capacitance_weight > 0.0) {
         for (int i = 0; i < num_nets; ++i)
             for (int j = i + 1; j < num_nets; ++j)
-                for (const auto& seg1 : ind.net_segments[i]) {
-                    if (seg1.p1.l != seg1.p2.l) continue;
-                    for (const auto& seg2 : ind.net_segments[j]) {
-                        if (seg2.p1.l != seg2.p2.l) continue;
-                        {
-                            double dx1 = seg1.p2.x - seg1.p1.x, dy1 = seg1.p2.y - seg1.p1.y;
-                            double dx2 = seg2.p2.x - seg2.p1.x, dy2 = seg2.p2.y - seg2.p1.y;
-                            if (std::abs(dx1 * dy2 - dx2 * dy1) < 1e-3) {
-                                double min_x = std::max(std::min(seg1.p1.x, seg1.p2.x), std::min(seg2.p1.x, seg2.p2.x));
-                                double max_x = std::min(std::max(seg1.p1.x, seg1.p2.x), std::max(seg2.p1.x, seg2.p2.x));
-                                double min_y = std::max(std::min(seg1.p1.y, seg1.p2.y), std::min(seg2.p1.y, seg2.p2.y));
-                                double max_y = std::min(std::max(seg1.p1.y, seg1.p2.y), std::max(seg2.p1.y, seg2.p2.y));
-                                if (max_x > min_x || max_y > min_y)
-                                    ind.total_cap += std::hypot(max_x - min_x, max_y - min_y) * ctx.grid_res;
-                            }
-                        }
-                    }
-                }
+                ind.total_cap += compute_parallel_cap(ind.net_segments[i], ind.net_segments[j], ctx.grid_res);
     }
 
     ind.fitness = ctx.wirelength_weight * ind.total_wire_length +
@@ -985,7 +1018,10 @@ py::dict run_ga_optimization(py::dict config_dict) {
         std::vector<CompGene> comp_genes;       
     };
 
-    std::vector<std::vector<double>> ema_scores(groups.size(), std::vector<double>(top_n, 0.0));
+    std::vector<std::vector<double>> ema_scores(groups.size());
+    for (size_t g = 0; g < groups.size(); ++g) {
+        ema_scores[g].assign(group_solutions_pool[g].size(), 0.0);
+    }
 
     auto temperature = [&](int gen) {
         double progress = (double)gen / std::max(1, out_generations);
@@ -1007,7 +1043,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
         global_ind.genes.resize(num_global_comps);
         global_ind.abs_pins.resize(num_global_comps);
 
-        if (gen < out_combine_start_gen) {
+        if (!independent_scoring && gen < out_combine_start_gen) {
             for (size_t g = 0; g < groups.size(); ++g) {
                 const auto& gsol = group_solutions_pool[g][chromo.group_solution_indices[g]];
                 const auto& tr = chromo.group_transforms[g];
@@ -1110,7 +1146,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
 
             std::vector<int> unprocessed;
 
-            if (gen < out_combine_start_gen) {
+            if (!independent_scoring && gen < out_combine_start_gen) {
                 for (size_t g = 0; g < groups.size(); ++g) {
                     const auto& gsol = group_solutions_pool[g][chromo.group_solution_indices[g]];
                     const auto& tr = chromo.group_transforms[g];
@@ -1129,7 +1165,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
 
                 for (int ni = 0; ni < num_global_nets; ++ni)
                     if (!global_ind.net_segments[ni].empty())
-                        manage_grid(occupancy_grid, cols, rows, route_min_x, route_min_y, grid_res, global_ind.net_segments[ni], ni, true);
+                        manage_grid(occupancy_grid, cols, rows, route_min_x, route_min_y, eff_grid_res, global_ind.net_segments[ni], ni, true);
 
                 std::set<int> cross_net_set;
                 for (int ni = 0; ni < num_global_nets; ++ni) {
@@ -1212,8 +1248,11 @@ py::dict run_ga_optimization(py::dict config_dict) {
                             if (c0 >= 0 && c0 < cols && r0 >= 0 && r0 < rows) {
                                 int cell_idx = seg.p1.l * (cols * rows) + r0 * cols + c0;
                                 int occ = occupancy_grid[cell_idx];
-                                if (occ != -1 && occ != ni && std::find(crossed_nets.begin(), crossed_nets.end(), occ) == crossed_nets.end())
-                                    crossed_nets.push_back(occ);
+                                if (occ != -1 && occ != ni) {
+                                    history_cost[cell_idx] += 3.0;
+                                    if (std::find(crossed_nets.begin(), crossed_nets.end(), occ) == crossed_nets.end())
+                                        crossed_nets.push_back(occ);
+                                }
                             }
                             if (c0 == c1 && r0 == r1) break;
                             int e2 = 2 * err;
@@ -1260,22 +1299,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
         if (do_routing && (independent_scoring || capacitance_weight > 0.0)) {
             for (int i = 0; i < num_global_nets; ++i)
                 for (int j = i + 1; j < num_global_nets; ++j)
-                    for (const auto& s1 : global_ind.net_segments[i]) {
-                        if (s1.p1.l != s1.p2.l) continue;
-                        for (const auto& s2 : global_ind.net_segments[j]) {
-                            if (s2.p1.l != s2.p2.l) continue;
-                            double dx1 = s1.p2.x - s1.p1.x, dy1 = s1.p2.y - s1.p1.y;
-                            double dx2 = s2.p2.x - s2.p1.x, dy2 = s2.p2.y - s2.p1.y;
-                            if (std::abs(dx1 * dy2 - dx2 * dy1) < 1e-3) {
-                                double min_x = std::max(std::min(s1.p1.x, s1.p2.x), std::min(s2.p1.x, s2.p2.x));
-                                double max_x = std::min(std::max(s1.p1.x, s1.p2.x), std::max(s2.p1.x, s2.p2.x));
-                                double min_y = std::max(std::min(s1.p1.y, s1.p2.y), std::min(s2.p1.y, s2.p2.y));
-                                double max_y = std::min(std::max(s1.p1.y, s1.p2.y), std::max(s2.p1.y, s2.p2.y));
-                                if (max_x > min_x || max_y > min_y)
-                                    total_cap += std::hypot(max_x - min_x, max_y - min_y) * eff_grid_res;
-                            }
-                        }
-                    }
+                    total_cap += compute_parallel_cap(global_ind.net_segments[i], global_ind.net_segments[j], eff_grid_res);
         }
 
         global_ind.total_wire_length = total_wire_length;
@@ -1400,26 +1424,63 @@ py::dict run_ga_optimization(py::dict config_dict) {
             return { 0.0, 0.0 };
         };
 
-        double overlap_score = old_ind.overlap_score;
-        double repulsion_penalty = old_ind.repulsion_penalty;
-        for (int i = 0; i < num_global_comps; ++i) {
-            if (!comp_moved[i]) continue;
-            for (int k = 0; k < i; ++k) {
-                if (comp_moved[k]) continue; 
-                auto old_c = pair_contribution(k, i, old_ind.genes[k], old_ind.genes[i],
-                                               old_ind.eval_overlap_penalty, old_ind.eval_repulsion_weight);
-                auto new_c = pair_contribution(k, i, ind.genes[k], ind.genes[i],
+        bool need_full_overlap = (old_ind.eval_overlap_penalty <= 1e-12 && current_overlap_penalty > 1e-12);
+        bool need_full_repulsion = (old_ind.eval_repulsion_weight <= 1e-12 && current_repulsion_weight > 1e-12);
+        double overlap_score = 0.0;
+        double repulsion_penalty = 0.0;
+        if (need_full_overlap || need_full_repulsion) {
+            for (int i = 0; i < num_global_comps; ++i) {
+                for (int j = i + 1; j < num_global_comps; ++j) {
+                    auto c = pair_contribution(i, j, ind.genes[i], ind.genes[j],
                                                current_overlap_penalty, current_repulsion_weight);
-                overlap_score += new_c.first - old_c.first;
-                repulsion_penalty += new_c.second - old_c.second;
+                    overlap_score += c.first;
+                    repulsion_penalty += c.second;
+                }
             }
-            for (int j = i + 1; j < num_global_comps; ++j) {
-                auto old_c = pair_contribution(i, j, old_ind.genes[i], old_ind.genes[j],
-                                               old_ind.eval_overlap_penalty, old_ind.eval_repulsion_weight);
-                auto new_c = pair_contribution(i, j, ind.genes[i], ind.genes[j],
-                                               current_overlap_penalty, current_repulsion_weight);
-                overlap_score += new_c.first - old_c.first;
-                repulsion_penalty += new_c.second - old_c.second;
+        } else {
+            double moved_old_overlap = 0.0, moved_new_overlap = 0.0;
+            double moved_old_repulsion = 0.0, moved_new_repulsion = 0.0;
+            for (int i = 0; i < num_global_comps; ++i) {
+                if (!comp_moved[i]) continue;
+                for (int k = 0; k < i; ++k) {
+                    if (comp_moved[k]) continue;
+                    auto old_c = pair_contribution(k, i, old_ind.genes[k], old_ind.genes[i],
+                                                   old_ind.eval_overlap_penalty, old_ind.eval_repulsion_weight);
+                    auto new_c = pair_contribution(k, i, ind.genes[k], ind.genes[i],
+                                                   current_overlap_penalty, current_repulsion_weight);
+                    moved_old_overlap += old_c.first;
+                    moved_new_overlap += new_c.first;
+                    moved_old_repulsion += old_c.second;
+                    moved_new_repulsion += new_c.second;
+                }
+                for (int j = i + 1; j < num_global_comps; ++j) {
+                    auto old_c = pair_contribution(i, j, old_ind.genes[i], old_ind.genes[j],
+                                                   old_ind.eval_overlap_penalty, old_ind.eval_repulsion_weight);
+                    auto new_c = pair_contribution(i, j, ind.genes[i], ind.genes[j],
+                                                   current_overlap_penalty, current_repulsion_weight);
+                    moved_old_overlap += old_c.first;
+                    moved_new_overlap += new_c.first;
+                    moved_old_repulsion += old_c.second;
+                    moved_new_repulsion += new_c.second;
+                }
+            }
+            if (current_overlap_penalty <= 1e-12) {
+                overlap_score = 0.0;
+            } else {
+                double unmoved_overlap = std::max(0.0, old_ind.overlap_score - moved_old_overlap);
+                if (current_overlap_penalty != old_ind.eval_overlap_penalty) {
+                    unmoved_overlap *= (current_overlap_penalty / old_ind.eval_overlap_penalty);
+                }
+                overlap_score = unmoved_overlap + moved_new_overlap;
+            }
+            if (current_repulsion_weight <= 1e-12) {
+                repulsion_penalty = 0.0;
+            } else {
+                double unmoved_repulsion = std::max(0.0, old_ind.repulsion_penalty - moved_old_repulsion);
+                if (current_repulsion_weight != old_ind.eval_repulsion_weight) {
+                    unmoved_repulsion *= (current_repulsion_weight / old_ind.eval_repulsion_weight);
+                }
+                repulsion_penalty = unmoved_repulsion + moved_new_repulsion;
             }
         }
         ind.overlap_score = overlap_score;
@@ -1463,23 +1524,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
         };
 
         auto cap_between = [&](const std::vector<Segment3D>& segs1, const std::vector<Segment3D>& segs2) -> double {
-            double c = 0.0;
-            for (const auto& s1 : segs1) {
-                if (s1.p1.l != s1.p2.l) continue;
-                for (const auto& s2 : segs2) {
-                    if (s2.p1.l != s2.p2.l) continue;
-                    double dx1 = s1.p2.x - s1.p1.x, dy1 = s1.p2.y - s1.p1.y;
-                    double dx2 = s2.p2.x - s2.p1.x, dy2 = s2.p2.y - s2.p1.y;
-                    if (std::abs(dx1 * dy2 - dx2 * dy1) < 1e-3) {
-                        double mx = std::max(std::min(s1.p1.x, s1.p2.x), std::min(s2.p1.x, s2.p2.x));
-                        double Mx = std::min(std::max(s1.p1.x, s1.p2.x), std::max(s2.p1.x, s2.p2.x));
-                        double my = std::max(std::min(s1.p1.y, s1.p2.y), std::min(s2.p1.y, s2.p2.y));
-                        double My = std::min(std::max(s1.p1.y, s1.p2.y), std::max(s2.p1.y, s2.p2.y));
-                        if (Mx > mx || My > my) c += std::hypot(Mx - mx, My - my) * grid_res;
-                    }
-                }
-            }
-            return c;
+            return compute_parallel_cap(segs1, segs2, grid_res);
         };
 
         auto wire_overlap_between = [&](const std::vector<Segment3D>& segs, const std::vector<AABB>& boxlist) -> double {
@@ -1594,9 +1639,11 @@ py::dict run_ga_optimization(py::dict config_dict) {
                         if (c0 >= 0 && c0 < cols && r0 >= 0 && r0 < rows) {
                             int cell_idx = seg.p1.l * (cols * rows) + r0 * cols + c0;
                             int occ = occupancy_grid[cell_idx];
-                            if (occ != -1 && occ != ni &&
-                                std::find(crossed_nets.begin(), crossed_nets.end(), occ) == crossed_nets.end())
-                                crossed_nets.push_back(occ);
+                            if (occ != -1 && occ != ni) {
+                                history_cost[cell_idx] += 3.0;
+                                if (std::find(crossed_nets.begin(), crossed_nets.end(), occ) == crossed_nets.end())
+                                    crossed_nets.push_back(occ);
+                            }
                         }
                         if (c0 == c1 && r0 == r1) break;
                         int e2 = 2 * err;
@@ -1645,6 +1692,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
 
         double dynamic_cross = capped_cross_penalty(base_wire_cross_penalty, (double)gen / out_generations);
         double cur_dist_weight = distance_weight * std::max(0.0, 1.0 - (double)gen / out_generations);
+        total_cap = std::max(0.0, total_cap);
         ind.total_wire_length = total_wire_length;
         ind.wire_cross_count = wire_cross_count;
         ind.wire_overlap_len = wire_overlap_len;
@@ -1674,7 +1722,8 @@ py::dict run_ga_optimization(py::dict config_dict) {
                 pop[i].group_transforms[g].x = pos_dist_x(rng_init);
                 pop[i].group_transforms[g].y = pos_dist_y(rng_init);
                 pop[i].group_transforms[g].angle = angles[std::uniform_int_distribution<>(0, 3)(rng_init)];
-                pop[i].group_solution_indices[g] = std::uniform_int_distribution<>(0, top_n - 1)(rng_init);
+                int pool_size = static_cast<int>(group_solutions_pool[g].size());
+                pop[i].group_solution_indices[g] = std::uniform_int_distribution<>(0, pool_size - 1)(rng_init);
             }
             pop[i].comp_genes.resize(global_ctx_base.comps.size());
         }
@@ -1836,16 +1885,20 @@ py::dict run_ga_optimization(py::dict config_dict) {
 
                 if (std::uniform_real_distribution<>(0,1)(rnd) < out_mutation_rate) {
                     const auto& scores = ema_scores[g];
-                    double max_s = *std::max_element(scores.begin(), scores.end());
-                    std::vector<double> probs(top_n);
-                    double sum = 0.0;
-                    for (int k = 0; k < top_n; ++k) {
-                        probs[k] = std::exp((max_s - scores[k]) / T);
-                        sum += probs[k];
+                    int pool_size = static_cast<int>(group_solutions_pool[g].size());
+                    if (pool_size > 0 && static_cast<int>(scores.size()) == pool_size) {
+                        double min_s = *std::min_element(scores.begin(), scores.end());
+                        double eff_T = std::max(T, 1e-12);
+                        std::vector<double> probs(pool_size);
+                        double sum = 0.0;
+                        for (int k = 0; k < pool_size; ++k) {
+                            probs[k] = std::exp((min_s - scores[k]) / eff_T);
+                            sum += probs[k];
+                        }
+                        for (int k = 0; k < pool_size; ++k) probs[k] /= sum;
+                        std::discrete_distribution<int> dist(probs.begin(), probs.end());
+                        chromo.group_solution_indices[g] = dist(rnd);
                     }
-                    for (int k = 0; k < top_n; ++k) probs[k] /= sum;
-                    std::discrete_distribution<int> dist(probs.begin(), probs.end());
-                    chromo.group_solution_indices[g] = dist(rnd);
                 }
                 // -------------------------------------------------
             }
