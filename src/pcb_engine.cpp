@@ -127,6 +127,41 @@ bool is_intersecting(Point2D p1, Point2D p2, Point2D p3, Point2D p4) {
     return (cp1 * cp2 < 0) && (cp3 * cp4 < 0);
 }
 
+double segment_aabb_overlap_len(Point2D p1, Point2D p2, const AABB& box) {
+    if (box.xmax <= box.xmin || box.ymax <= box.ymin) return 0.0;
+    double dx = p2.x - p1.x;
+    double dy = p2.y - p1.y;
+    double len = std::hypot(dx, dy);
+    if (len <= 1e-12) return 0.0;
+
+    double t0 = 0.0;
+    double t1 = 1.0;
+    const double p[4] = { -dx, dx, -dy, dy };
+    const double q[4] = {
+        p1.x - box.xmin,
+        box.xmax - p1.x,
+        p1.y - box.ymin,
+        box.ymax - p1.y
+    };
+
+    for (int i = 0; i < 4; ++i) {
+        if (p[i] == 0.0) {
+            if (q[i] < 0.0) return 0.0;
+        } else {
+            double r = q[i] / p[i];
+            if (p[i] < 0.0) {
+                if (r > t1) return 0.0;
+                if (r > t0) t0 = r;
+            } else {
+                if (r < t0) return 0.0;
+                if (r < t1) t1 = r;
+            }
+        }
+    }
+    if (t1 <= t0) return 0.0;
+    return (t1 - t0) * len;
+}
+
 double compute_parallel_cap(const std::vector<Segment3D>& segs1,
                             const std::vector<Segment3D>& segs2,
                             double grid_res) {
@@ -374,9 +409,8 @@ void evaluate(Individual& ind, const Context& ctx, const IRouter& router, bool d
             if (seg.p1.l != seg.p2.l) continue;
             if (seg.p1.l == 0) {
                 for (const auto& box : comp_boxes) {
-                    if (std::max(seg.p1.x, seg.p2.x) > box.xmin && std::min(seg.p1.x, seg.p2.x) < box.xmax &&
-                        std::max(seg.p1.y, seg.p2.y) > box.ymin && std::min(seg.p1.y, seg.p2.y) < box.ymax)
-                        wire_comp_overlap_len += ctx.grid_res;
+                    wire_comp_overlap_len += segment_aabb_overlap_len(
+                        { seg.p1.x, seg.p1.y }, { seg.p2.x, seg.p2.y }, box);
                 }
             }
             for (int j = i + 1; j < num_nets; ++j) {
@@ -1245,9 +1279,8 @@ py::dict run_ga_optimization(py::dict config_dict) {
                 if (seg.p1.l != seg.p2.l) continue;
                 if (seg.p1.l == 0)
                     for (const auto& box : global_comp_boxes)
-                        if (std::max(seg.p1.x, seg.p2.x) > box.xmin && std::min(seg.p1.x, seg.p2.x) < box.xmax &&
-                            std::max(seg.p1.y, seg.p2.y) > box.ymin && std::min(seg.p1.y, seg.p2.y) < box.ymax)
-                            wire_overlap_len += eff_grid_res;
+                        wire_overlap_len += segment_aabb_overlap_len(
+                            { seg.p1.x, seg.p1.y }, { seg.p2.x, seg.p2.y }, box);
                 for (int j = i + 1; j < num_global_nets; ++j)
                     for (const auto& seg2 : global_ind.net_segments[j])
                         if (seg.p1.l == seg2.p1.l &&
@@ -1504,9 +1537,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
             for (const auto& seg : segs) {
                 if (seg.p1.l != seg.p2.l || seg.p1.l != 0) continue;
                 for (const auto& box : boxlist)
-                    if (std::max(seg.p1.x, seg.p2.x) > box.xmin && std::min(seg.p1.x, seg.p2.x) < box.xmax &&
-                        std::max(seg.p1.y, seg.p2.y) > box.ymin && std::min(seg.p1.y, seg.p2.y) < box.ymax)
-                        s += grid_res;
+                    s += segment_aabb_overlap_len({ seg.p1.x, seg.p1.y }, { seg.p2.x, seg.p2.y }, box);
             }
             return s;
         };
@@ -1674,6 +1705,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
             ? ((gmax_x - gmin_x) + (gmax_y - gmin_y))
             : 0.0;
         total_cap = std::max(0.0, total_cap);
+        wire_overlap_len = std::max(0.0, wire_overlap_len);
         ind.total_wire_length = total_wire_length;
         ind.wire_cross_count = wire_cross_count;
         ind.wire_overlap_len = wire_overlap_len;

@@ -7,7 +7,7 @@
     "base_component_overlap_penalty": 6000.0,
     "group_base_component_overlap_penalty": 6000.0,
     "wire_comp_overlap_penalty": 400.0,
-    "via_penalty": 3.5,
+    "via_penalty": 25.0,
     "distance_weight": 0.5,
     "centripetal_factor": 0.15,
     "layout_score_cap_weight": 1.5,
