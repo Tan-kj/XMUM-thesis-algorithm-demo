@@ -1,0 +1,252 @@
+{
+  "metadata": {
+    "id": 0,
+    "target": "KiCad 10.0",
+    "fitness": 1287.4387997480176,
+    "total_wire_length": 0.0,
+    "total_cap": 0.0,
+    "overlap_score": 0.0,
+    "wire_cross_count": 0
+  },
+  "nets_info": [
+    {
+      "net_name": "Net-Construct_2",
+      "net_code": 1
+    },
+    {
+      "net_name": "Net-Construct_3",
+      "net_code": 2
+    }
+  ],
+  "footprints": [
+    {
+      "reference": "J1",
+      "footprint_lib_link": "Package_DIP:DIP-8_W7.62mm",
+      "position": {
+        "x": -6.945769477888888,
+        "y": -8.177655025901894
+      },
+      "rotation_deg": 0,
+      "layer": "F.Cu",
+      "pads": [
+        {
+          "pad_name": "1",
+          "position": {
+            "x": -6.945769477888888,
+            "y": -9.447655025901893
+          }
+        },
+        {
+          "pad_name": "2",
+          "position": {
+            "x": -6.945769477888888,
+            "y": -6.907655025901894
+          }
+        }
+      ]
+    },
+    {
+      "reference": "Q3",
+      "footprint_lib_link": "Package_DIP:DIP-8_W7.62mm",
+      "position": {
+        "x": 10.1456316780564,
+        "y": -3.9943988722011086
+      },
+      "rotation_deg": 180,
+      "layer": "F.Cu",
+      "pads": [
+        {
+          "pad_name": "1",
+          "position": {
+            "x": 11.4156316780564,
+            "y": -4.379398872201109
+          }
+        },
+        {
+          "pad_name": "2",
+          "position": {
+            "x": 10.1456316780564,
+            "y": -4.379398872201109
+          }
+        },
+        {
+          "pad_name": "3",
+          "position": {
+            "x": 8.8756316780564,
+            "y": -4.379398872201109
+          }
+        }
+      ]
+    },
+    {
+      "reference": "U3",
+      "footprint_lib_link": "Package_DIP:DIP-8_W7.62mm",
+      "position": {
+        "x": -1.7506011541409234,
+        "y": 8.456135762489017
+      },
+      "rotation_deg": 0,
+      "layer": "F.Cu",
+      "pads": [
+        {
+          "pad_name": "1",
+          "position": {
+            "x": -5.555601154140923,
+            "y": 7.186135762489018
+          }
+        },
+        {
+          "pad_name": "2",
+          "position": {
+            "x": -5.555601154140923,
+            "y": 9.726135762489017
+          }
+        },
+        {
+          "pad_name": "3",
+          "position": {
+            "x": 2.0643988458590767,
+            "y": 9.726135762489017
+          }
+        },
+        {
+          "pad_name": "4",
+          "position": {
+            "x": 2.0643988458590767,
+            "y": 7.186135762489018
+          }
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "net_name": "Net-Construct_2",
+      "net_code": 1,
+      "start": {
+        "x": 11.4156316780564,
+        "y": -4.379398872201109
+      },
+      "end": {
+        "x": 10.1456316780564,
+        "y": -4.379398872201109
+      },
+      "width": 0.25,
+      "layer": "F.Cu"
+    },
+    {
+      "net_name": "Net-Construct_2",
+      "net_code": 1,
+      "start": {
+        "x": 10.38163052211111,
+        "y": -4.675905025901898
+      },
+      "end": {
+        "x": 8.38163052211111,
+        "y": -6.675905025901898
+      },
+      "width": 0.25,
+      "layer": "In1.Cu"
+    },
+    {
+      "net_name": "Net-Construct_2",
+      "net_code": 1,
+      "start": {
+        "x": 8.38163052211111,
+        "y": -6.675905025901898
+      },
+      "end": {
+        "x": -6.618369477888891,
+        "y": -6.675905025901898
+      },
+      "width": 0.25,
+      "layer": "In1.Cu"
+    },
+    {
+      "net_name": "Net-Construct_3",
+      "net_code": 2,
+      "start": {
+        "x": 2.0643988458590767,
+        "y": 7.186135762489018
+      },
+      "end": {
+        "x": 3.3816305221111094,
+        "y": 6.324094974098102
+      },
+      "width": 0.25,
+      "layer": "F.Cu"
+    },
+    {
+      "net_name": "Net-Construct_3",
+      "net_code": 2,
+      "start": {
+        "x": 3.3816305221111094,
+        "y": 6.324094974098102
+      },
+      "end": {
+        "x": 7.381630522111109,
+        "y": 2.3240949740981023
+      },
+      "width": 0.25,
+      "layer": "F.Cu"
+    },
+    {
+      "net_name": "Net-Construct_3",
+      "net_code": 2,
+      "start": {
+        "x": 7.381630522111109,
+        "y": 2.3240949740981023
+      },
+      "end": {
+        "x": 7.381630522111109,
+        "y": -3.6759050259018977
+      },
+      "width": 0.25,
+      "layer": "F.Cu"
+    },
+    {
+      "net_name": "Net-Construct_3",
+      "net_code": 2,
+      "start": {
+        "x": 7.381630522111109,
+        "y": -3.6759050259018977
+      },
+      "end": {
+        "x": 8.8756316780564,
+        "y": -4.379398872201109
+      },
+      "width": 0.25,
+      "layer": "F.Cu"
+    }
+  ],
+  "vias": [
+    {
+      "net_name": "Net-Construct_2",
+      "net_code": 1,
+      "position": {
+        "x": 10.1456316780564,
+        "y": -4.379398872201109
+      },
+      "size": 0.8,
+      "drill": 0.4,
+      "layers": [
+        "F.Cu",
+        "In1.Cu"
+      ]
+    },
+    {
+      "net_name": "Net-Construct_2",
+      "net_code": 1,
+      "position": {
+        "x": -6.618369477888891,
+        "y": -6.675905025901898
+      },
+      "size": 0.8,
+      "drill": 0.4,
+      "layers": [
+        "F.Cu",
+        "In1.Cu"
+      ]
+    }
+  ]
+}

@@ -11,8 +11,9 @@ class get_pybind_include(object):
 ext_modules = [
     Extension(
         'pcb_engine',
-        ['pcb_engine.cpp'],
+        ['pcb_engine.cpp', 'astar_router.cpp'],
         include_dirs=[get_pybind_include()],
+        depends=['types.hpp', 'router_interface.hpp', 'astar_router.hpp'],
         language='c++'
     ),
 ]
