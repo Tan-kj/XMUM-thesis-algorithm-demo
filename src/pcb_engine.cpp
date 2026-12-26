@@ -115,6 +115,26 @@ AABB get_component_aabb(double cx, double cy, double w, double h, int angle) {
     return { xmin, ymin, xmax, ymax };
 }
 
+double compute_oob_penalty(const std::vector<ComponentDef>& comps,
+                           const std::vector<AABB>& comp_boxes,
+                           double b_xmin, double b_ymin,
+                           double b_xmax, double b_ymax,
+                           double board_oob_penalty) {
+    if (board_oob_penalty <= 0.0) return 0.0;
+    double penalty = 0.0;
+    const size_t n = std::min(comps.size(), comp_boxes.size());
+    for (size_t i = 0; i < n; ++i) {
+        if (comps[i].is_fixed) continue;
+        const AABB& box = comp_boxes[i];
+        double dx = std::max(0.0, b_xmin - box.xmin) + std::max(0.0, box.xmax - b_xmax);
+        double dy = std::max(0.0, b_ymin - box.ymin) + std::max(0.0, box.ymax - b_ymax);
+        if (dx > 0.0 || dy > 0.0) {
+            penalty += board_oob_penalty * (dx + dy);
+        }
+    }
+    return penalty;
+}
+
 double cross_product(Point2D a, Point2D b, Point2D c) {
     return (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
 }
@@ -781,14 +801,14 @@ py::dict run_ga_optimization(py::dict config_dict) {
     py::dict params = config_dict["PARAMS"];
 
     double board_cx = 0.0, board_cy = 0.0, board_half_x = 0.0, board_half_y = 0.0;
-    bool has_board_bounds = false;
+    bool has_pcb_bounds = false;
     if (config_dict.contains("pcb_bounds")) {
         py::dict b = config_dict["pcb_bounds"].cast<py::dict>();
         double bxmin = b["xmin"].cast<double>(), bymin = b["ymin"].cast<double>();
         double bxmax = b["xmax"].cast<double>(), bymax = b["ymax"].cast<double>();
         board_cx = (bxmin + bxmax) / 2.0; board_cy = (bymin + bymax) / 2.0;
         board_half_x = (bxmax - bxmin) / 2.0; board_half_y = (bymax - bymin) / 2.0;
-        has_board_bounds = true;
+        has_pcb_bounds = true;
     }
 
     Context global_ctx_base;
@@ -930,7 +950,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
     double distance_weight = get_out_param("distance_weight", 0.5);
     double wirelength_weight = get_out_param("wirelength_weight", 1.0);
     auto get_opt_out_param = [&](const std::string& key, double def) -> double {
-        if (params.contains(key)) return params[key.c_str()].cast<double>();
+        if (params.contains(key) && !params[key.c_str()].is_none()) return params[key.c_str()].cast<double>();
         return def;
     };
 
@@ -943,6 +963,23 @@ py::dict run_ga_optimization(py::dict config_dict) {
     double pin_escape_margin = get_opt_out_param("pin_escape_margin", 2.0);
     double clearance_penalty = get_opt_out_param("clearance_penalty", 4.0);
     double board_hpwl_weight = get_opt_out_param("board_hpwl_weight", 0.0);
+    double board_oob_penalty = get_opt_out_param("board_oob_penalty", 0.0);
+    if (!std::isfinite(board_oob_penalty) || board_oob_penalty < 0.0) board_oob_penalty = 0.0;
+    double b_xmin = 0.0, b_ymin = 0.0, b_xmax = 0.0, b_ymax = 0.0;
+    bool has_board_bounds = false;
+    if (params.contains("board_bounds") && !params["board_bounds"].is_none()) {
+        auto bb = params["board_bounds"].cast<std::vector<double>>();
+        if (bb.size() == 4 &&
+            std::isfinite(bb[0]) && std::isfinite(bb[1]) &&
+            std::isfinite(bb[2]) && std::isfinite(bb[3]) &&
+            bb[0] <= bb[2] && bb[1] <= bb[3]) {
+            b_xmin = bb[0];
+            b_ymin = bb[1];
+            b_xmax = bb[2];
+            b_ymax = bb[3];
+            has_board_bounds = true;
+        }
+    }
     double stage2_angle_mutation_rate = get_opt_out_param("stage2_angle_mutation_rate", 0.15);
     double grid_res = get_out_param("grid_res", 1.0);
     int num_layers = (int)get_out_param("num_layers", 2);
@@ -972,7 +1009,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
         max_group_span = std::max(max_group_span, max_y - min_y);
     }
     double global_side, global_half;
-    if (has_board_bounds) {
+    if (has_pcb_bounds) {
         global_side = std::max(board_half_x * 2.0, board_half_y * 2.0);
         global_half = global_side / 2.0;
     } else {
@@ -1306,6 +1343,10 @@ py::dict run_ga_optimization(py::dict config_dict) {
         double board_hpwl = (num_global_comps > 0)
             ? ((global_max_x - global_min_x) + (global_max_y - global_min_y))
             : 0.0;
+        double oob_penalty = (has_board_bounds && board_oob_penalty > 0.0)
+            ? compute_oob_penalty(global_ctx_base.comps, global_comp_boxes,
+                                  b_xmin, b_ymin, b_xmax, b_ymax, board_oob_penalty)
+            : 0.0;
         global_ind.fitness = wirelength_weight * total_wire_length +
                              capacitance_weight * total_cap +
                              overlap_score +
@@ -1313,7 +1354,8 @@ py::dict run_ga_optimization(py::dict config_dict) {
                              eff_wire_comp_penalty * wire_overlap_len +
                              cur_dist_weight * total_pin_dist +
                              repulsion_penalty +
-                             board_hpwl_weight * board_hpwl;
+                             board_hpwl_weight * board_hpwl +
+                             oob_penalty;
 
         global_ind.eval_overlap_penalty = current_overlap_penalty;
         global_ind.eval_repulsion_weight = current_repulsion_weight;
@@ -1704,6 +1746,10 @@ py::dict run_ga_optimization(py::dict config_dict) {
         double board_hpwl = (num_global_comps > 0)
             ? ((gmax_x - gmin_x) + (gmax_y - gmin_y))
             : 0.0;
+        double oob_penalty = (has_board_bounds && board_oob_penalty > 0.0)
+            ? compute_oob_penalty(global_ctx_base.comps, boxes,
+                                  b_xmin, b_ymin, b_xmax, b_ymax, board_oob_penalty)
+            : 0.0;
         total_cap = std::max(0.0, total_cap);
         wire_overlap_len = std::max(0.0, wire_overlap_len);
         ind.total_wire_length = total_wire_length;
@@ -1720,7 +1766,8 @@ py::dict run_ga_optimization(py::dict config_dict) {
                       wire_comp_overlap_penalty * wire_overlap_len +
                       cur_dist_weight * total_pin_dist +
                       repulsion_penalty +
-                      board_hpwl_weight * board_hpwl;
+                      board_hpwl_weight * board_hpwl +
+                      oob_penalty;
         return ind;
     };
 
@@ -1965,12 +2012,33 @@ py::dict run_ga_optimization(py::dict config_dict) {
                 int c_idx = pool[m];
                 chromo.comp_genes[c_idx].x += std::normal_distribution<>(0.0, step)(rnd);
                 chromo.comp_genes[c_idx].y += std::normal_distribution<>(0.0, step)(rnd);
-                chromo.comp_genes[c_idx].x = std::clamp(chromo.comp_genes[c_idx].x,
-                    board_cx - board_half_x, board_cx + board_half_x);
-                chromo.comp_genes[c_idx].y = std::clamp(chromo.comp_genes[c_idx].y,
-                    board_cy - board_half_y, board_cy + board_half_y);
                 if (stage2_angle_mutation_rate > 0.0 && d01(rnd) < stage2_angle_mutation_rate) {
                     chromo.comp_genes[c_idx].angle = ang[ang_dist(rnd)];
+                }
+                if (has_board_bounds && board_oob_penalty > 0.0) {
+                    const auto& c = global_ctx_base.comps[c_idx];
+                    AABB box = get_component_aabb(0.0, 0.0, c.width, c.height, chromo.comp_genes[c_idx].angle);
+                    double hw = 0.5 * (box.xmax - box.xmin);
+                    double hh = 0.5 * (box.ymax - box.ymin);
+                    if (b_xmin + hw <= b_xmax - hw) {
+                        chromo.comp_genes[c_idx].x = std::clamp(chromo.comp_genes[c_idx].x,
+                            b_xmin + hw, b_xmax - hw);
+                    } else {
+                        chromo.comp_genes[c_idx].x = std::clamp(chromo.comp_genes[c_idx].x,
+                            board_cx - board_half_x, board_cx + board_half_x);
+                    }
+                    if (b_ymin + hh <= b_ymax - hh) {
+                        chromo.comp_genes[c_idx].y = std::clamp(chromo.comp_genes[c_idx].y,
+                            b_ymin + hh, b_ymax - hh);
+                    } else {
+                        chromo.comp_genes[c_idx].y = std::clamp(chromo.comp_genes[c_idx].y,
+                            board_cy - board_half_y, board_cy + board_half_y);
+                    }
+                } else {
+                    chromo.comp_genes[c_idx].x = std::clamp(chromo.comp_genes[c_idx].x,
+                        board_cx - board_half_x, board_cx + board_half_x);
+                    chromo.comp_genes[c_idx].y = std::clamp(chromo.comp_genes[c_idx].y,
+                        board_cy - board_half_y, board_cy + board_half_y);
                 }
             }
         };
