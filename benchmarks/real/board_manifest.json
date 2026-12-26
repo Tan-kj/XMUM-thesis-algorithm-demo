@@ -1,0 +1,106 @@
+[
+  {
+    "board_id": "dustbox_Dustbox",
+    "tier": "Small",
+    "layers": 2,
+    "enabled": true,
+    "extra_fixed": [],
+    "ignore_nets": [],
+    "notes": "14 active comps after filtering 5 logos (5 fixed / 9 movable, 7 nets). Retained as minimal-complexity benchmark."
+  },
+  {
+    "board_id": "kicad-workshop_fancyboard",
+    "tier": "Small",
+    "layers": 2,
+    "enabled": true,
+    "extra_fixed": [],
+    "ignore_nets": [],
+    "notes": ""
+  },
+  {
+    "board_id": "kitspace_OpenSpritzer_1.3",
+    "tier": "Small",
+    "layers": 2,
+    "enabled": true,
+    "extra_fixed": [
+      "Noname_3",
+      "Noname_4",
+      "Noname_6",
+      "Noname_8",
+      "Noname_9",
+      "Noname_10",
+      "Noname_13",
+      "Noname_16",
+      "Noname_17",
+      "Noname_26",
+      "Noname_27",
+      "Noname_28",
+      "Noname_29"
+    ],
+    "ignore_nets": [],
+    "notes": "All refs use Noname_* (0 auto-fixed). Locked 3 OOB I/O parts (Noname_13 DPDT switch +6.12mm, Noname_16 BarrelJack +3.96mm, Noname_17 Arduino Nano +4.88mm) plus 4 mounting holes (Noname_4/6/9/10), 2 BNCs (Noname_3/8), 3 JSTs (Noname_27/28/29), and 1 potentiometer (Noname_26) to match J*/H*/P* locking policy."
+  },
+  {
+    "board_id": "kitspace_flypi_v2",
+    "tier": "Medium",
+    "layers": 2,
+    "enabled": true,
+    "extra_fixed": [],
+    "ignore_nets": ["GND"],
+    "notes": "Excluded GND (35p, >25p threshold) from internal GA routing; retained in external FreeRouting evaluation."
+  },
+  {
+    "board_id": "data-manager_data-manager",
+    "tier": "Medium",
+    "layers": 2,
+    "enabled": true,
+    "extra_fixed": ["U1"],
+    "ignore_nets": [],
+    "notes": "Locked U1 (RF_Module:ESP32-WROOM-32D, intentional +10.95mm RF antenna overhang)."
+  },
+  {
+    "board_id": "ChirpHardware_chirp",
+    "tier": "Medium",
+    "layers": 4,
+    "enabled": true,
+    "extra_fixed": [],
+    "ignore_nets": ["GND"],
+    "notes": "Excluded GND (34p, >25p threshold) from internal GA routing; retained in external FreeRouting evaluation."
+  },
+  {
+    "board_id": "linklayer_contact",
+    "tier": "Medium",
+    "layers": 2,
+    "enabled": true,
+    "extra_fixed": [],
+    "ignore_nets": ["GND"],
+    "notes": "Excluded GND (30p, >25p threshold) from internal GA routing; retained in external FreeRouting evaluation."
+  },
+  {
+    "board_id": "led_array_atmega8_led_array",
+    "tier": "Large",
+    "layers": 2,
+    "enabled": true,
+    "extra_fixed": [],
+    "ignore_nets": [],
+    "notes": ""
+  },
+  {
+    "board_id": "a123-battery-integration_BCM",
+    "tier": "Large",
+    "layers": 4,
+    "enabled": true,
+    "extra_fixed": [],
+    "ignore_nets": ["GND"],
+    "notes": "Excluded GND (58p, >25p threshold) from internal GA routing; retained in external FreeRouting evaluation."
+  },
+  {
+    "board_id": "Electronics-MainBoard_MainBoard",
+    "tier": "Large",
+    "layers": 2,
+    "enabled": true,
+    "extra_fixed": [],
+    "ignore_nets": ["GND"],
+    "notes": "Excluded GND (87p, >25p threshold) from internal GA routing; retained in external FreeRouting evaluation."
+  }
+]

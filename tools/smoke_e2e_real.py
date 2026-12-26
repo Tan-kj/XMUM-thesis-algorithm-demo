@@ -297,7 +297,7 @@ def build_summary_markdown(
     jar_path: Optional[Path],
 ) -> str:
     lines: List[str] = []
-    lines.append("# Real PCB End-to-End Smoke Benchmark Summary (Phase 6.4)")
+    lines.append("# Real PCB End-to-End Smoke Benchmark Summary")
     lines.append("")
     lines.append(f"- **FreeRouting JAR**: `{jar_path.name if jar_path else 'N/A'}` (`--max-passes {max_passes}`, `--timeout {timeout_sec}s`)")
     lines.append(f"- **Ours-Short GA Config**: `{ga_cfg_desc}`")
