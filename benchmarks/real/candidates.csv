@@ -1,0 +1,296 @@
+﻿tier,board_id,d3_split,layers,comp_count,pad_count,net_count,board_size_mm,outline_type,has_visual_png,recommend_reason
+Small,kitspace_12V5A_breakout,easy/test,2,18,29,3,48.55x45.55,rect,True,矩形板框; D3测试集(easy/test); 含visual.png; 2层单面F.Cu
+Small,SparkSwitch_SparkProtectionSwitch,easy/test,2,15,31,7,40.15x32.15,rect,False,矩形板框; D3测试集(easy/test); 2层单面F.Cu
+Small,kicad-workshop_fancyboard,medium/test,2,18,101,46,48.41x30.63,rect,False,矩形板框; D3测试集(medium/test); 2层单面F.Cu
+Small,dustbox_Dustbox,easy/test,2,19,33,13,58.15x58.15,rect,False,矩形板框; D3测试集(easy/test); 2层单面F.Cu
+Small,NiMH-Charger_NiMH Charger,medium/test,2,24,80,20,94.08x62.97,rect,False,矩形板框; D3测试集(medium/test); 2层单面F.Cu
+Small,kitspace_bomanz,hard/train,2,20,126,39,65.17x30.19,rect,True,矩形板框; D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_Potentiometer_mount_16LED,medium/train,2,21,82,48,97.70x41.70,rect,True,矩形板框; D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_tt_nano_HAT_b1,medium/train,2,21,86,24,35.71x49.68,rect,True,矩形板框; D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_OpenSpritzer_1.3,medium/train,2,28,100,40,57.70x85.20,rect,True,矩形板框; D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_esp8266,medium/train,2,30,139,10,50.15x50.15,rect,True,矩形板框; D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,MAVRIC_Hardware_ArduinoPracticeBoard,medium/train,2,15,81,29,38.38x36.92,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,Neptune-Hardware_DataAcquisitionBoard,medium/train,2,15,58,15,99.21x68.73,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,esp8266_envmonitor_environment-monitor-1.2,medium/train,2,16,61,27,31.21x52.17,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,mechkeys_isp,medium/train,2,16,45,12,38.25x20.47,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,Eggbot-Spherebot-polargraph-Controller_eggbot-spherebot-polargraph-controller,medium/train,2,17,100,39,83.92x43.28,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,OLD-Stepper-motor-board-design-project_Stepper motor driver,medium/train,2,17,70,24,35.96x35.96,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,kika-in-space_analog-test-board,medium/train,2,17,43,13,31.65x16.41,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,sv650sds_sds_tool,medium/train,2,17,79,40,29.46x40.01,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,Biscay_Blueeye_mcu,medium/train,2,19,100,36,50.10x50.10,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,imfr-schematics_Telescopio,medium/train,2,19,116,32,202.08x119.53,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,m2-electronics_m2pa-tiny,medium/train,2,19,67,9,44.85x16.10,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,Paperino_HW_paperino_module,medium/train,2,20,94,29,28.89x22.19,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,esp8266_link_test_esp_micro85-only,medium/train,2,20,67,13,12.55x15.21,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,m2-electronics_m2pa,medium/train,2,20,69,9,60.10x39.10,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,m2-electronics_m2pa-instrument,medium/train,2,20,69,9,60.10x39.10,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,ATmega32_ExploreUltraAvrDevKit_40pin_AVRMCU,hard/train,2,21,125,40,40.10x75.10,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Small,Phased-Array-Microphone-using-FPGA_SateliteMicrophone,medium/train,2,21,48,11,16.15x40.15,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,USBtin_USBtin,medium/train,2,21,87,33,32.05x65.05,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,kika-in-space_DS8500,medium/train,2,21,59,14,45.87x21.74,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,rgb-led_rgb-led-v2,medium/train,2,22,104,34,90.10x50.10,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,rufs_spv1040_power_controller,medium/train,2,22,51,10,37.95x22.25,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,m2-electronics_m2pa-m3mount,medium/train,2,23,105,9,47.10x28.10,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,Amiga-A1012-PCB_Amiga-A1012,hard/train,2,24,151,42,73.90x78.40,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Small,NightClock_ESPBoard,medium/train,2,25,94,27,49.63x45.82,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,PGA2311_pga2311,medium/train,2,26,65,18,50.10x50.10,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,miniboard-opamp_miniboard-opamp,medium/train,2,26,61,17,35.71x21.74,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,VM-sensor-PT1000_vm-sensor-pt100,medium/train,2,27,61,11,36.15x50.65,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,scimpy_crossover,medium/train,2,29,76,21,50.19x34.95,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,APC_AtariPunkConsole,medium/train,2,30,82,18,90.15x43.15,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,rufs_smart_psu,medium/train,2,26,79,21,21.15x75.15,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,Shift-out-32-HC595_Shift-out,hard/train,2,27,220,42,116.99x33.17,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Small,retroreflectors_SALSAFLOCK,unmatched,2,15,68,22,30.95x52.95,rect,True,矩形板框; 含visual.png; 2层单面F.Cu
+Small,kitspace_cseduinov4,unmatched,2,22,102,30,48.36x50.90,rect,True,矩形板框; 含visual.png; 2层单面F.Cu
+Small,kitspace_Potentiometer_mount_24LED,unmatched,2,27,120,72,143.81x36.71,rect,True,矩形板框; 含visual.png; 2层单面F.Cu
+Small,Theia_Theia,unmatched,2,16,67,21,54.10x40.10,rect,False,矩形板框; 2层单面F.Cu
+Small,tinyisp-micro_tinyispmicro,unmatched,2,16,81,27,36.93x16.61,rect,False,矩形板框; 2层单面F.Cu
+Small,lattice-ice40-hx8kevb-sdram_hx8kevb-sdram,unmatched,2,17,183,59,56.20x74.30,rect,False,矩形板框; 2层单面F.Cu
+Small,kelvindmmwifi_kelvindmmwifi,unmatched,2,18,59,22,47.14x20.47,rect,False,矩形板框; 2层单面F.Cu
+Small,DPS-1200FB_Adapter_Adapter,unmatched,2,22,146,9,84.15x81.15,rect,False,矩形板框; 2层单面F.Cu
+Small,Photodiode_dethead,unmatched,2,22,54,14,50.10x23.10,rect,False,矩形板框; 2层单面F.Cu
+Small,domotics_out-board,unmatched,2,22,81,23,60.10x80.10,rect,False,矩形板框; 2层单面F.Cu
+Small,domotics_relay-board,unmatched,2,26,100,37,60.10x80.10,rect,False,矩形板框; 2层单面F.Cu
+Small,Teensy-3.5-Breakout-Boaard_Teensy_Uno,unmatched,2,28,245,66,138.58x67.46,rect,False,矩形板框; 2层单面F.Cu
+Small,gadget-speed-radar_gadget_speed_radar_rev2,unmatched,2,28,67,15,37.62x22.48,rect,False,矩形板框; 2层单面F.Cu
+Small,CANadapter_CANadapter,unmatched,2,28,110,42,94.13x23.01,rect,False,矩形板框; 2层单面F.Cu
+Small,bristle_bot_light_follow_bristle_bot,easy/test,2,17,35,9,50.14x35.15,rounded_rect,False,圆角矩形板框; D3测试集(easy/test); 2层单面F.Cu
+Small,kitspace_BQ25570_Harvester,medium/train,2,20,68,13,12.83x20.96,rounded_rect,True,圆角矩形板框; D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_tt_nano_HAT_b2,medium/train,2,25,96,32,34.20x59.20,rounded_rect,True,圆角矩形板框; D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,beer-gauge_sensorboard,medium/train,2,16,54,7,31.90x38.25,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,4N35-TTL-Serial-Optoisolator_4N35-TTL-Serial-Optoisolator,medium/train,2,17,42,14,40.74x22.96,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,beryl_rain_beryl_rain,medium/train,2,18,65,13,26.77x49.63,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,6N137-TTL-Serial-Optoisolator_6N137-TTL-Serial-Optoisolator,medium/train,2,19,50,14,40.74x22.96,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,fuzzer_fuzzer,medium/train,2,19,111,38,33.17x33.17,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,rgb-strip-controller__autosave-rgb-strip,medium/train,2,20,58,16,41.86x40.74,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,usb2serial-CH340G_USB2TTL-CH340G,medium/train,2,20,68,17,18.10x25.10,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,xwhatits-capsense-controller_solenoid-driver,medium/train,2,21,66,13,45.35x21.35,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,rc2014_bank_switcher_z80_cpm_mmu,medium/train,2,17,113,32,103.02x23.01,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Small,USB-Adapter_USB Adapter,unmatched,2,19,72,14,47.05x23.05,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Small,PiPlay_SDHat,unmatched,2,23,157,22,65.10x30.10,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Small,ESPkit-01_espkit-01,unmatched,2,24,101,38,20.10x35.80,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Small,thegrid_shield,unmatched,2,29,181,50,50.15x50.15,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Small,kitspace_gas_sensor,easy/test,2,15,37,7,45.55x32.55,complex,True,非矩形板框(complex); D3测试集(easy/test); 含visual.png; 2层单面F.Cu
+Small,sensorboard_DiffIR,medium/test,2,19,47,15,30.38x26.57,complex,False,非矩形板框(complex); D3测试集(medium/test); 2层单面F.Cu
+Small,raspberrypi-3-usb-hub_usb_hub,medium/test,2,21,97,32,127.15x61.11,complex,False,非矩形板框(complex); D3测试集(medium/test); 2层单面F.Cu
+Small,Hardware_Playground_hy_adapter,easy/test,2,22,21,6,10.21x13.26,complex,False,非矩形板框(complex); D3测试集(easy/test); 2层单面F.Cu
+Small,kitspace_Arduino_uno_sheild,medium/train,2,16,86,34,68.73x53.43,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_Lcr_addon,medium/train,2,17,92,21,85.29x55.32,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_pmt_combiner,medium/train,2,19,55,17,80.05x64.55,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_power_supply,medium/train,2,20,41,7,45.55x48.55,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_12_24_boost_converter,medium/train,2,22,45,10,45.55x48.55,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_4_switch_array,medium/train,2,22,44,16,45.55x48.55,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_level_shifter,medium/train,2,25,52,11,45.55x48.55,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_led_driver,medium/train,2,26,75,14,75.10x50.10,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_solenoid_driver,medium/train,2,27,48,13,45.55x48.55,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,kitspace_dropbot-front-panel,hard/train,4,29,356,143,108.15x68.90,complex,True,非矩形板框(complex); D3训练集(hard/train); 含visual.png; 4层单面F.Cu
+Small,kitspace_hp_led_switch,medium/train,2,30,72,20,45.55x71.05,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Small,Arduino-Theremin_arduino-theremin-v1,medium/train,2,15,72,15,71.27x53.49,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,Minitel_bbb-adapter,medium/train,2,15,163,104,58.57x80.16,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,esp8266-12f-board_esp8266,medium/train,2,15,71,23,32.10x39.10,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,retrocon_bbb-adapter,medium/train,2,15,163,104,58.57x80.16,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,POV_POV,medium/train,2,16,35,15,69.60x23.60,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,silverduino-board_kicad,medium/train,2,16,67,34,68.73x53.49,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,yamsek.kicad_i2c_bridge_primary,medium/train,2,16,48,10,16.15x28.15,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,DIYDAC_DIYDAC,medium/train,2,17,42,17,25.55x13.87,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,Wkaku_wkaku,medium/train,2,17,56,21,49.27x48.43,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,photon_Sprinkler_sprinkler,medium/train,2,17,68,28,83.97x53.54,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,sensorboard_DiffIR.kicad_pcb_narrow,medium/train,2,17,45,13,33.17x24.91,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,AnalogThermometer_AnalogThermometer,medium/train,2,19,50,15,25.50x25.50,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,Inkjet_InkjetDriver,medium/train,2,19,145,80,36.93x89.00,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,Inkjet__autosave-InkjetDriver,medium/train,2,19,145,80,36.93x89.00,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,LAUNCHXL-F28027-isolation-PCB_project1,medium/train,2,19,48,12,49.60x20.10,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,Teensy-3.5-Breakout-Boaard_PropShield_Uno,medium/train,2,19,95,62,68.73x53.49,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,beast-phat_beast-phat,medium/train,2,19,84,42,65.10x69.60,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,STM32F373_LQFP48_STM32_LQFP48,hard/train,2,20,129,46,50.15x26.55,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Small,gepetto_circuito,medium/train,2,20,78,26,86.76x58.56,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,cap-soil-moisture-v2_soil-moisture2x4,medium/train,2,21,68,27,44.95x44.93,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,Youyue-858D-plus-FAN-speed-mod_youyue-858d-plus-fan-speed-mod,medium/train,2,22,45,13,17.10x30.50,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,raspican_raspican,medium/train,2,22,96,47,85.15x56.15,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,pcb-usb-ft245r-parallel-adapter_pcb-usb-ft245r-parallel-adapter,medium/train,2,23,111,27,49.15x57.15,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,one-shift-register_one-shift-register,medium/train,2,25,84,51,68.73x53.49,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,shutter_Shutter V4,medium/train,2,25,93,32,41.42x64.92,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,esp8266_32x32panel_esp_12_f_595,hard/train,2,26,187,41,85.88x29.36,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Small,esp8266_32x32panel_esp_12_f_595_ORDERED,hard/train,2,26,187,41,85.88x29.36,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Small,nextbusclock_NextBusClockV1,hard/train,2,26,131,54,90.32x68.73,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Small,basic_esp_board_basic_esp_board,hard/train,2,27,123,29,67.04x44.55,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Small,Radar-System_fmcw_radar,hard/train,4,30,145,24,51.15x25.15,complex,False,非矩形板框(complex); D3训练集(hard/train); 4层单面F.Cu
+Small,hardware-designs_soil-moisture-sensor,medium/train,2,16,60,11,148.35x46.60,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,WordClock_v2.0_WordClock_v2,medium/train,2,25,92,27,105.65x33.72,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,soil-moisture-sensor-analog_analog-moist-sensor,medium/train,2,29,77,18,15.34x114.30,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Small,kitspace_PCBs,unmatched,2,28,126,23,45.34x54.04,complex,True,非矩形板框(complex); 含visual.png; 2层单面F.Cu
+Small,kitspace_minisumo_v3,unmatched,2,30,219,56,99.06x78.15,complex,True,非矩形板框(complex); 含visual.png; 2层单面F.Cu
+Small,Practicas-Curso-Kicad_Ejercicio2,unmatched,2,15,94,22,40.79x61.11,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,SimpleCPLD_SimpleCPLD,unmatched,4,16,114,42,51.33x18.44,complex,False,非矩形板框(complex); 4层单面F.Cu
+Small,Thremal-Printer_thermal printer,unmatched,2,17,117,43,82.02x43.03,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,ULPI-Pmod_ULPI-Pmod,unmatched,2,17,96,31,40.79x26.82,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,temp_logger_esp8266_temp_logger,unmatched,2,17,46,9,34.16x33.91,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,STM32F303_LQFP48_STM32_LQFP48,unmatched,2,19,127,46,50.15x26.15,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,Hardware_Playground_nrf52832_coin,unmatched,2,20,104,1,36.18x36.18,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,bullion_bullion,unmatched,2,21,108,45,45.29x33.69,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,eBUS-Adapter_Henning,unmatched,2,21,68,21,68.15x38.15,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,Game-Boy-Zero-DMG-Controller-PCB-KiCad_Game-Boy-Zero-DMG-Controller-PCB,unmatched,2,22,110,11,81.43x52.47,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,Hardware_Playground_samd51_micropython,unmatched,2,22,132,39,35.81x19.05,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,wifiLCD_wifilcd,unmatched,2,23,85,22,30.10x41.10,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,Raspberry-Pi-Soft-Power-Controller_Zero Current Soft Power,unmatched,2,27,47,9,64.70x28.60,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,APM-RPi-Shield_APM-RPi-Shield,unmatched,2,29,195,62,37.40x56.35,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,CAL430FR_CAL430F,unmatched,2,30,139,43,36.10x36.10,complex,False,非矩形板框(complex); 2层单面F.Cu
+Small,kitspace_dynamixel_shield,medium/train,2,28,114,40,68.73x53.49,none,True,非矩形板框(none); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Medium,data-manager_data-manager,hard/test,2,38,189,75,74.15x38.15,rect,False,矩形板框; D3测试集(hard/test); 2层单面F.Cu
+Medium,kitspace_flypi_v2,hard/train,2,35,139,44,76.15x85.12,rect,True,矩形板框; D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Medium,kitspace_peltier,medium/train,2,40,93,22,71.05x45.55,rect,True,矩形板框; D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Medium,linklayer_contact,hard/train,2,40,152,61,36.10x61.20,rect,True,矩形板框; D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Medium,kitspace_ideal_diode,medium/train,2,54,91,11,40.15x25.15,rect,True,矩形板框; D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Medium,m2-electronics_m2rl,medium/train,2,31,143,29,40.10x34.10,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,C-BISCUIT_buck-reg-5v,medium/train,2,32,76,16,77.80x32.00,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,LoRaCatTrack_GPSLoRa,hard/train,2,32,138,54,80.15x55.15,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,RC2014_RC2014 Tandy Sound Card,hard/train,2,32,195,49,99.21x49.68,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,Planet_Vocab,medium/train,2,33,104,21,53.49x68.73,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,QRPCard_QRPCard,hard/train,2,33,116,21,87.27x76.86,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,Teensy-3.5-Breakout-Boaard_Teensy35Mega,hard/train,2,34,214,94,68.68x114.40,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,scimpy_volumebuffer,medium/train,2,35,94,23,59.33x36.22,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,boards_shift-register-demo-v2,hard/train,2,36,103,27,104.29x35.71,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,phone_rtty_interface_phone_rtty_rev_b,medium/train,2,37,100,24,50.15x50.15,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,CPU-Power-Supply-Mod_CPU_Power_Supply_Mod,hard/train,2,38,187,49,150.10x70.10,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,ISO-port_ch340-usb-serial-isolated,hard/train,2,39,127,24,50.10x50.10,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,ChirpHardware_chirp,hard/train,4,40,162,58,53.55x49.15,rect,False,矩形板框; D3训练集(hard/train); 4层单面F.Cu
+Medium,Kefersender_UKW TX,hard/train,2,40,117,27,38.60x27.10,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,esp12-appliance_mod_esp12-appliance-mod,medium/train,2,41,106,30,76.30x76.30,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,Arduino_Lipo_Storage_Discharger_Lipo_Storage_Discharger,hard/train,2,42,131,51,99.15x49.15,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,medusa_medusa_rs422_rx,hard/train,2,46,133,33,71.60x42.10,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,LT3652EvalBoard_LT3652EvalBoard,medium/train,2,47,105,26,49.95x49.95,rect,False,矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,vdcmon_vdcmon,hard/train,2,48,120,28,70.15x60.15,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,rgb2ypbpr_rgb2ypbpr,hard/train,2,49,150,27,70.85x89.25,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,ESP_BaPoTeSta_ESP_BaPoTeSta,hard/train,2,50,157,48,39.52x49.68,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,rxadc_14_rxadc_14,hard/train,4,51,179,51,32.92x39.27,rect,False,矩形板框; D3训练集(hard/train); 4层单面F.Cu
+Medium,scimpy_amp,hard/train,2,51,130,32,104.29x51.97,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,DualLM317BenchSupply_DualLM317BenchSupply,hard/train,2,52,124,19,99.16x99.80,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,minievse_minievse,hard/train,2,54,167,55,101.75x50.95,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,thegrid_thegrid,hard/train,2,54,132,35,49.88x99.92,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,tiny-8088_Computer,hard/train,2,54,459,162,147.42x128.37,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,bt-tnc_tnc,hard/train,2,55,196,39,56.72x31.15,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,tdstat_TDstatv2,hard/train,2,56,188,50,92.81x54.71,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,stm32-network-rs232_stm32-network-rs232,hard/train,2,57,251,86,85.30x47.30,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,Prototyping_Workshop_Prototyping_PCB,hard/train,2,47,135,41,160.10x32.69,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,clunet-switch1_switch,unmatched,2,36,117,48,41.51x40.13,rect,False,矩形板框; 2层单面F.Cu
+Medium,gwurrbus_pwm,unmatched,2,37,107,31,147.13x87.27,rect,False,矩形板框; 2层单面F.Cu
+Medium,TMC261-stepstick_TMC261-stepstick-v1.1,unmatched,2,41,331,87,101.06x54.71,rect,False,矩形板框; 2层单面F.Cu
+Medium,Teensy-3.5-Breakout-Boaard_Teensy 35 Breakout v1,unmatched,2,41,318,87,99.16x106.78,rect,False,矩形板框; 2层单面F.Cu
+Medium,clock_cb2,unmatched,2,41,165,50,110.59x38.20,rect,False,矩形板框; 2层单面F.Cu
+Medium,Teensy-3.5-Breakout-Boaard_Teensy 35 Breakout v2,unmatched,2,42,326,88,93.06x99.67,rect,False,矩形板框; 2层单面F.Cu
+Medium,nrf52-kicad_nrf51x22_qfax_dcdc,unmatched,2,54,137,13,17.40x15.19,rect,False,矩形板框; 2层单面F.Cu
+Medium,16x12-bits-I2C_I2C_Servo,unmatched,2,55,162,46,73.81x45.87,rect,False,矩形板框; 2层单面F.Cu
+Medium,magic-table_etch-a-sketch_cyclone,medium/train,2,31,102,24,98.20x75.20,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,PmodHDMIIn_PmodHDMIIn,hard/train,2,33,147,31,43.23x34.34,rounded_rect,False,圆角矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,rfidBoard_rfid,medium/train,2,34,99,34,75.10x50.10,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,prog-cc-100mA_prog-cc-100mA,medium/train,2,40,94,24,49.68x49.68,rounded_rect,False,圆角矩形板框; D3训练集(medium/train); 2层单面F.Cu
+Medium,pcb-covox-amp_pcb-covox-amp,hard/train,2,45,137,32,78.15x56.15,rounded_rect,False,圆角矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,nodemcu-basecamp_NodeMCU Basecamp,hard/train,2,47,231,33,63.65x50.95,rounded_rect,False,圆角矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,AzizLight_AzizLight,hard/train,2,55,131,29,70.25x29.36,rounded_rect,False,圆角矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,HellScribe_HellScribe,hard/train,2,51,139,41,173.89x28.60,rounded_rect,False,圆角矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Medium,kitspace_USB-C-Screen-Adapter-LDR6023SS,unmatched,2,42,197,48,31.05x34.40,rounded_rect,True,圆角矩形板框; 含visual.png; 2层单面F.Cu
+Medium,magic-table_etch-a-sketch,unmatched,2,31,102,24,98.20x75.20,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Medium,ESProto-One_ESProto,unmatched,2,32,131,32,50.15x40.15,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Medium,starfish_starfish,unmatched,2,41,167,47,38.15x24.15,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Medium,PiPlay_AudioHAT,unmatched,2,43,205,29,65.10x30.10,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Medium,wifi-iot-core-hw_wifi-iot-core-hw,unmatched,2,52,208,57,31.95x58.62,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Medium,reach-nrf51822-hardware_reach-target-hw,unmatched,2,55,221,62,43.29x28.06,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Medium,kitspace_f-91w,hard/test,2,37,167,61,30.68x25.60,complex,True,非矩形板框(complex); D3测试集(hard/test); 含visual.png; 2层单面F.Cu
+Medium,kitspace_beehive,hard/train,2,32,122,39,76.15x85.12,complex,True,非矩形板框(complex); D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Medium,kitspace_8_switch_array,medium/train,2,36,90,32,45.55x71.05,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Medium,kitspace_hbridge_driver,medium/train,2,37,84,19,71.05x45.55,complex,True,非矩形板框(complex); D3训练集(medium/train); 含visual.png; 2层单面F.Cu
+Medium,kitspace_piezo_amplifier,hard/train,2,43,113,29,200.72x103.86,complex,True,非矩形板框(complex); D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Medium,kitspace_Spikeling_V2.1,hard/train,2,51,193,60,120.10x80.10,complex,True,非矩形板框(complex); D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Medium,kitspace_flypi,hard/train,2,53,198,60,57.30x146.70,complex,True,非矩形板框(complex); D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Medium,kitspace_spike_n_hold,hard/train,2,54,128,33,63.05x110.55,complex,True,非矩形板框(complex); D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Medium,kitspace_Driverino-Shield,hard/train,2,58,195,47,68.73x53.49,complex,True,非矩形板框(complex); D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Medium,MeArm-Wireless-PCB_MeArmWireless,hard/train,2,31,157,29,65.10x56.10,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,SynthDrumTrigger_Synth Drum Trigger,medium/train,2,31,73,18,52.10x48.10,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Medium,powerfreq-hardware_powerfreq,medium/train,2,32,85,31,117.44x92.44,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Medium,nikon_gps_nikon_gps,medium/train,2,34,83,23,28.10x28.10,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Medium,Hardware_Playground_nrf52832_uno,hard/train,2,36,168,46,68.83x53.59,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,MicroMaple_MicroMaple,hard/train,2,39,170,53,38.25x38.25,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,two-daisy-chained-shift-registers_two-shift-registers,hard/train,2,42,132,68,68.73x53.49,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,PCB_small_halogen_replacement,medium/train,2,43,89,36,40.15x50.15,complex,False,非矩形板框(complex); D3训练集(medium/train); 2层单面F.Cu
+Medium,TeensyProtoboard_TeensyProtoboard,hard/train,2,43,157,38,48.41x62.38,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,BirdAttractor_BirdAttractor_RevC,hard/train,2,45,152,33,76.35x53.49,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,RaspberryPi-PoE_PoELLi_PI,hard/train,2,46,164,72,85.10x56.10,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,small-scope-electronics_small-scope,hard/train,2,46,146,33,57.88x53.44,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,Teensy-3.5-Breakout-Boaard_TeensyMegaIoShield,hard/train,2,47,291,84,101.75x59.45,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,Open-Source-Power-Supply_PowerSupply_PCB,hard/train,2,50,121,26,87.14x83.33,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,E202VAR-Natural-Radio-Receiver_e202var-vlf-radio-receiver,hard/train,2,51,133,30,56.03x81.43,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,bee-light-measurement-matrix_bee-light-measurement-matrix,hard/train,2,54,226,61,59.84x65.17,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,Open-Source-Power-Supply_PowerSupply_PCB_backup,hard/train,2,55,127,26,87.14x83.33,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,makerspace-emonth_load_box,hard/train,2,59,236,41,94.94x80.93,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,antdroid-board_antdroid-board,hard/train,2,60,234,93,99.46x53.73,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,rk86kngmd_rk86kngmd,hard/train,2,39,376,157,226.35x67.86,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Medium,kitspace_OtterScreen,unmatched,2,33,175,34,44.95x31.55,complex,True,非矩形板框(complex); 含visual.png; 2层单面F.Cu
+Medium,bobc_mbeduinopresso,unmatched,2,37,276,77,100.10x87.10,complex,True,非矩形板框(complex); 含visual.png; 2层单面F.Cu
+Medium,kitspace_Spikeling_ESP32,unmatched,2,43,153,44,120.10x80.10,complex,True,非矩形板框(complex); 含visual.png; 2层单面F.Cu
+Medium,kitspace_LED%20Zappelin,unmatched,2,45,202,40,125.15x75.15,complex,True,非矩形板框(complex); 含visual.png; 2层单面F.Cu
+Medium,kitspace_Spikeling_V2.2,unmatched,2,48,213,60,120.10x80.10,complex,True,非矩形板框(complex); 含visual.png; 2层单面F.Cu
+Medium,kitspace_Spikeling_V2.2c,unmatched,2,52,213,60,120.10x80.10,complex,True,非矩形板框(complex); 含visual.png; 2层单面F.Cu
+Medium,LadyBugShield_LBS-TEST1,unmatched,2,31,69,18,39.27x36.73,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,newer-motor-controllers_design3,unmatched,4,32,117,18,100.15x50.15,complex,False,非矩形板框(complex); 4层单面F.Cu
+Medium,SmartLaserMiniShield_SmartLaserMiniShield,unmatched,2,33,185,29,81.10x51.60,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,L6235-PCB_L6235,unmatched,2,34,90,23,69.95x66.14,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,avr_frs_shield_avr_frs,unmatched,2,34,122,44,68.73x53.49,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,motor_control_hardware_poncho,unmatched,2,34,147,59,97.14x58.41,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,CATS_PiHat_v2,unmatched,2,36,170,62,64.15x55.15,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,Hardware_Playground_lm317_adj_supply,unmatched,2,39,81,14,112.47x61.88,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,espalarm_alarm,unmatched,2,39,132,29,85.70x85.70,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,SmartLaserCO2-PCB_SmartLaserShield,unmatched,2,40,210,34,79.10x53.10,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,SmartLaserCO2-PCB__autosave-SmartLaserShield,unmatched,2,40,210,34,79.10x53.10,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,Hardware_Playground_nrf5x_coin,unmatched,2,41,107,23,36.13x36.13,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,OpenMPPT_OpenMPPT,unmatched,2,42,151,19,74.95x47.15,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,WeatherSpot_Weather_station_unit,unmatched,2,42,144,50,50.65x25.50,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,constant-current-h-bridge_constant_current_source,unmatched,2,46,181,52,158.10x117.17,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,nrf51-kicad_nrf51x22_qfax_dcdc,unmatched,2,46,133,16,14.99x16.56,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,epapercard_epapercard,unmatched,2,48,171,55,89.05x49.68,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,nanoTracer_nanoTracer,unmatched,2,48,165,44,91.54x60.04,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,minima-hardware_FrontPanel,unmatched,2,49,185,48,140.10x62.10,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,pcbproject_opensda_project_opensda,unmatched,2,50,165,47,66.19x38.25,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,LadyBugShield_LadyBugShield,unmatched,2,51,164,33,66.99x54.67,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,VC4000MultiROM_MultiRomCard,unmatched,2,55,371,131,160.10x100.10,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,Hardware_Playground_NRF52832_Touch_Switch_Power_Supply,unmatched,2,56,161,37,47.10x44.56,complex,False,非矩形板框(complex); 2层单面F.Cu
+Medium,eeg_brainboard_wearable,unmatched,4,59,246,48,40.10x50.90,complex,False,非矩形板框(complex); 4层单面F.Cu
+Large,ozinverter_ozinverterkicad,hard/test,2,68,202,45,169.59x86.15,rect,False,矩形板框; D3测试集(hard/test); 2层单面F.Cu
+Large,hwstar_ac-power-monitor,hard/train,2,62,164,35,100.10x50.10,rect,True,矩形板框; D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Large,HW-AC-Emeter_ac-power-monitor,hard/train,2,62,164,35,100.10x50.10,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Large,led_array_atmega8_led_array,hard/train,2,63,161,33,99.84x49.68,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Large,a123-battery-integration_BCM,hard/train,4,67,262,87,66.14x73.76,rect,False,矩形板框; D3训练集(hard/train); 4层单面F.Cu
+Large,analogevse_AnalogEVSE,hard/train,2,80,201,49,101.81x84.79,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Large,Hardware_Playground_rfm69w_adapter,hard/train,2,87,149,30,20.17x16.73,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Large,Electronics-MainBoard_MainBoard,hard/train,2,89,406,97,120.15x68.15,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Large,OpAmpPassXsistorBenchSupply_OpAmpPassXsistorBenchSupply,hard/train,2,89,215,40,99.80x99.80,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Large,Aria_Aria,hard/train,4,91,351,110,81.15x27.15,rect,False,矩形板框; D3训练集(hard/train); 4层单面F.Cu
+Large,UltrasonicSystem_Schematic,hard/train,2,94,264,86,145.10x110.10,rect,False,矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Large,eink-adapter_eink,unmatched,2,65,217,53,85.44x38.58,rect,False,矩形板框; 2层单面F.Cu
+Large,Inhibition_amplifier.kicad_pcb-CNC version (with some problems),unmatched,2,67,262,119,99.16x99.16,rect,False,矩形板框; 2层单面F.Cu
+Large,motor-3xdrv8833-hw_ver1,unmatched,2,73,285,73,61.10x59.10,rect,False,矩形板框; 2层单面F.Cu
+Large,FreeSmartEEG__autosave-AD7779 for Intel Edison umdk,unmatched,2,83,393,79,71.06x127.18,rect,False,矩形板框; 2层单面F.Cu
+Large,wt-rpm_rasp_side,unmatched,2,84,359,92,99.80x99.80,rect,False,矩形板框; 2层单面F.Cu
+Large,Usb_dac_dac,unmatched,2,91,276,64,74.50x99.70,rect,False,矩形板框; 2层单面F.Cu
+Large,96boards-sensors_Sensors,unmatched,2,93,387,91,85.10x54.10,rect,False,矩形板框; 2层单面F.Cu
+Large,Vento_Vento,unmatched,4,97,386,124,81.15x27.15,rect,False,矩形板框; 4层单面F.Cu
+Large,rjw57_cpu-board,hard/train,2,69,469,119,99.21x99.21,rounded_rect,True,圆角矩形板框; D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Large,pcb-covox-amp-v2_pcb-covox-amp-v2,hard/train,2,61,203,45,87.15x56.15,rounded_rect,False,圆角矩形板框; D3训练集(hard/train); 2层单面F.Cu
+Large,kitspace_Control%20Board,unmatched,2,90,464,193,154.20x175.20,rounded_rect,True,圆角矩形板框; 含visual.png; 2层单面F.Cu
+Large,8088_sbc2_pcb_8088_sbc2,unmatched,2,65,497,150,200.15x100.15,rounded_rect,False,圆角矩形板框; 2层单面F.Cu
+Large,RF_SIGNAL_GENERATOR_HARDWARE_RF Signal Generator,unmatched,4,98,397,88,46.66x22.91,rounded_rect,False,圆角矩形板框; 4层单面F.Cu
+Large,kitspace_training_board_v02,hard/train,2,76,208,69,100.05x100.05,complex,True,非矩形板框(complex); D3训练集(hard/train); 含visual.png; 2层单面F.Cu
+Large,anima_MotorDrive,hard/train,2,62,207,80,54.71x63.60,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Large,solar-lora_solar-lora,hard/train,2,64,200,48,60.15x60.15,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Large,UniversalBoard4Nucleo_Nucleo_Universal_Board,hard/train,2,68,419,79,70.10x57.64,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Large,nichiden27_PISCIUM,hard/train,2,73,274,118,119.53x78.89,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Large,Inhibition_amplifier,hard/train,2,75,276,119,99.16x99.16,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Large,battmanpi_battmanpi,hard/train,2,80,246,63,65.05x56.05,complex,False,非矩形板框(complex); D3训练集(hard/train); 2层单面F.Cu
+Large,kitspace_training_board,unmatched,2,77,210,62,99.13x99.13,complex,True,非矩形板框(complex); 含visual.png; 2层单面F.Cu
+Large,kitspace_neotron-32,unmatched,4,97,475,160,166.95x140.72,complex,True,非矩形板框(complex); 含visual.png; 4层单面F.Cu
+Large,Baofeng-Interface_BaofengInterface,unmatched,2,69,97,11,25.55x25.55,complex,False,非矩形板框(complex); 2层单面F.Cu
+Large,TB6600StepperDriver_DEW_TB6600-V1,unmatched,2,75,238,58,86.46x66.78,complex,False,非矩形板框(complex); 2层单面F.Cu
+Large,UProgrammer-Hardware_Programmer,unmatched,2,78,263,65,76.30x50.90,complex,False,非矩形板框(complex); 2层单面F.Cu
+Large,mechkeys_1800-controller,unmatched,2,80,214,46,100.15x45.15,complex,False,非矩形板框(complex); 2层单面F.Cu
+Large,Hangul-Clock_Hangul,unmatched,2,87,281,72,99.15x99.15,complex,False,非矩形板框(complex); 2层单面F.Cu
+Large,mobile-sensor-pcb_mobile-sensor-pcb,unmatched,2,93,416,169,126.90x67.71,complex,False,非矩形板框(complex); 2层单面F.Cu
+Large,OpenVNAVI_driver unit,unmatched,2,78,479,165,172.70x56.28,complex,False,非矩形板框(complex); 2层单面F.Cu

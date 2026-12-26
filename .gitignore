@@ -1,0 +1,5 @@
+# External tool binaries (e.g. FreeRouting JARs)
+tools/bin/
+
+# Temporary working files for real PCB benchmarks
+benchmarks/real/tmp/
