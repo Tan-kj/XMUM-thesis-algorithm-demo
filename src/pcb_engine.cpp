@@ -535,7 +535,8 @@ GroupGAResult run_group_ga(
     const IRouter& router,
     int group_id = 0,
     int top_n = 5,
-    double diversity_threshold = 1.0
+    double diversity_threshold = 1.0,
+    unsigned int eval_seed_salt = 0u
 ) {
     Context local_ctx;
     auto get_param = [&](const std::string& key, double def) -> double {
@@ -648,7 +649,7 @@ GroupGAResult run_group_ga(
         }
         local_ctx.dynamic_cross_penalty = capped_cross_penalty(local_ctx.base_wire_cross_penalty, 1.0);
         local_ctx.current_distance_weight = 0.0;
-        evaluate(ind, local_ctx, router, true, static_cast<unsigned int>(group_id * 7919u + 0x9E3779B9u));
+        evaluate(ind, local_ctx, router, true, static_cast<unsigned int>(group_id * 7919u + 0x9E3779B9u) ^ eval_seed_salt);
 
         GroupSolution gsol;
         gsol.comp_global_indices = comp_indices;
@@ -676,7 +677,7 @@ GroupGAResult run_group_ga(
     bool initial_routing = (local_ctx.routing_start_gen == 0);
     #pragma omp parallel for
     for (int i = 0; i < local_ctx.pop_size; ++i)
-        evaluate(pop[i], local_ctx, router, initial_routing, static_cast<unsigned int>(i * 7919u + 0x9E3779B9u));
+        evaluate(pop[i], local_ctx, router, initial_routing, static_cast<unsigned int>(i * 7919u + 0x9E3779B9u) ^ eval_seed_salt);
 
     int elite_size = std::max(1, local_ctx.pop_size / 10);
     double original_mutation_rate = local_ctx.mutation_rate;
@@ -695,7 +696,7 @@ GroupGAResult run_group_ga(
         if (gen == local_ctx.routing_start_gen && gen > 0) {
             #pragma omp parallel for
             for (int i = 0; i < (int)pop.size(); ++i)
-                evaluate(pop[i], local_ctx, router, true, static_cast<unsigned int>(i * 7919u + gen * 104729u + 11u));
+                evaluate(pop[i], local_ctx, router, true, static_cast<unsigned int>(i * 7919u + gen * 104729u + 11u) ^ eval_seed_salt);
         }
 
         double progress = (double)gen / std::max(1, local_ctx.generations - 1);
@@ -738,7 +739,7 @@ GroupGAResult run_group_ga(
         }
         #pragma omp parallel for
         for (int i = 0; i < (int)offspring.size(); ++i)
-            evaluate(offspring[i], local_ctx, router, routing_enabled, static_cast<unsigned int>(i * 7919u + gen * 104729u + 13u));
+            evaluate(offspring[i], local_ctx, router, routing_enabled, static_cast<unsigned int>(i * 7919u + gen * 104729u + 13u) ^ eval_seed_salt);
         new_pop.insert(new_pop.end(), offspring.begin(), offspring.end());
         pop = std::move(new_pop);
 
@@ -751,7 +752,7 @@ GroupGAResult run_group_ga(
     int candidate_count = std::min((int)pop.size(), top_n * 10);
     #pragma omp parallel for
     for (int i = 0; i < candidate_count; ++i) {
-        evaluate(pop[i], local_ctx, router, true, static_cast<unsigned int>(i * 7919u + local_ctx.generations * 104729u + 17u));  
+        evaluate(pop[i], local_ctx, router, true, static_cast<unsigned int>(i * 7919u + local_ctx.generations * 104729u + 17u) ^ eval_seed_salt);  
     }
     std::sort(pop.begin(), pop.end(), [](const Individual& a, const Individual& b) { return a.fitness < b.fitness; });
 
@@ -897,22 +898,45 @@ py::dict run_ga_optimization(py::dict config_dict) {
         return def;
     };
 
+    auto get_opt_bool_out_param = [&](const std::string& key, bool def) -> bool {
+        if (params.contains(key) && !params[key.c_str()].is_none()) {
+            py::handle h = params[key.c_str()];
+            if (py::isinstance<py::bool_>(h)) return h.cast<bool>();
+            if (py::isinstance<py::int_>(h)) return h.cast<int>() != 0;
+            return h.cast<bool>();
+        }
+        return def;
+    };
+
     int top_n = (int)get_out_param("top_n", 5);
     double diversity_threshold = get_out_param("diversity_threshold", 1.0);
     double ema_alpha = get_out_param("ema_alpha", 0.3);
     double softmax_t0 = get_out_param("softmax_t0", 5000.0);
     double softmax_tend = get_out_param("softmax_tend", 1.0);
+    bool use_annealed_softmax = get_opt_bool_out_param("use_annealed_softmax", true);
 
     std::unique_ptr<IRouter> router_ptr = std::make_unique<AStarRouter>();
     const IRouter& router = *router_ptr;
 
-    std::mt19937 rng(93 + 1);
+    bool has_user_seed = false;
+    unsigned int user_seed_base = 0u;
+    unsigned int eval_seed_salt = 0u;
+    if (params.contains("seed") && !params["seed"].is_none()) {
+        uint64_t raw_seed = static_cast<uint64_t>(params["seed"].cast<long long>());
+        user_seed_base = static_cast<unsigned int>(raw_seed & 0xFFFFFFFFu) ^
+                         static_cast<unsigned int>((raw_seed >> 32) * 0x9E3779B9u);
+        eval_seed_salt = (user_seed_base ^ 0xC2B2AE35u) * 3266489917u;
+        has_user_seed = true;
+    }
+
+    std::mt19937 rng(has_user_seed ? (user_seed_base * 2654435761u + 94u) : (93u + 1u));
     std::vector<std::vector<GroupSolution>> group_solutions_pool(groups.size());
     std::vector<std::vector<double>> group_fitness_histories(groups.size());
     for (size_t g = 0; g < groups.size(); ++g) {
         std::mt19937 local_rng(rng() + static_cast<unsigned int>(g * 1000));
         GroupGAResult ga_result = run_group_ga(groups[g].comp_indices, global_ctx_base.comps, global_ctx_base.nets,
-                                                params, local_rng, router, static_cast<int>(g), top_n, diversity_threshold);
+                                                params, local_rng, router, static_cast<int>(g), top_n, diversity_threshold,
+                                                eval_seed_salt);
         group_solutions_pool[g] = std::move(ga_result.solutions);
         group_fitness_histories[g] = std::move(ga_result.fitness_history);
         if (group_solutions_pool[g].empty()) {
@@ -1033,6 +1057,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
     }
 
     auto temperature = [&](int gen) {
+        if (softmax_t0 <= 0.0 || softmax_tend <= 0.0) return 1e-12;
         double progress = (double)gen / std::max(1, out_generations);
         return softmax_t0 * std::pow(softmax_tend / softmax_t0, progress);
     };
@@ -1360,7 +1385,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
         global_ind.eval_overlap_penalty = current_overlap_penalty;
         global_ind.eval_repulsion_weight = current_repulsion_weight;
 
-        if (update_ema && !independent_scoring && gen < out_combine_start_gen) {
+        if (use_annealed_softmax && update_ema && !independent_scoring && gen < out_combine_start_gen) {
             #pragma omp critical(ema_update)
             {
                 for (size_t g = 0; g < groups.size(); ++g) {
@@ -1771,6 +1796,70 @@ py::dict run_ga_optimization(py::dict config_dict) {
         return ind;
     };
 
+    auto clamp_comp_to_board = [&](double& x, double& y, const ComponentDef& c, int angle) {
+        if (c.is_fixed) return;
+        if (has_board_bounds && board_oob_penalty > 0.0) {
+            AABB box = get_component_aabb(0.0, 0.0, c.width, c.height, angle);
+            double hw = 0.5 * (box.xmax - box.xmin);
+            double hh = 0.5 * (box.ymax - box.ymin);
+            if (b_xmin + hw <= b_xmax - hw) {
+                x = std::clamp(x, b_xmin + hw, b_xmax - hw);
+            } else {
+                x = std::clamp(x, board_cx - board_half_x, board_cx + board_half_x);
+            }
+            if (b_ymin + hh <= b_ymax - hh) {
+                y = std::clamp(y, b_ymin + hh, b_ymax - hh);
+            } else {
+                y = std::clamp(y, board_cy - board_half_y, board_cy + board_half_y);
+            }
+        } else {
+            x = std::clamp(x, board_cx - board_half_x, board_cx + board_half_x);
+            y = std::clamp(y, board_cy - board_half_y, board_cy + board_half_y);
+        }
+    };
+
+    auto clamp_group_transform_to_board = [&](OutTransform& tr, size_t g, int sol_idx) {
+        if (!has_board_bounds || board_oob_penalty <= 0.0) return;
+        if (g >= groups.size() || groups[g].is_fixed) return;
+        const auto& pool = group_solutions_pool[g];
+        if (pool.empty() || sol_idx < 0 || sol_idx >= static_cast<int>(pool.size())) return;
+        const auto& gsol = pool[sol_idx];
+
+        double rel_xmin = std::numeric_limits<double>::infinity();
+        double rel_xmax = -rel_xmin;
+        double rel_ymin = rel_xmin;
+        double rel_ymax = -rel_xmin;
+        bool has_movable = false;
+
+        for (size_t i = 0; i < gsol.comp_global_indices.size(); ++i) {
+            int global_idx = gsol.comp_global_indices[i];
+            const auto& c = global_ctx_base.comps[global_idx];
+            if (c.is_fixed) continue;
+            const auto& local_gene = gsol.local_genes[i];
+            Point2D rotated = rotate_point(local_gene.x, local_gene.y, tr.angle);
+            int ang = (local_gene.angle + tr.angle) % 360;
+            if (ang < 0) ang += 360;
+            if (ang % 90 != 0) ang = ((ang + 45) / 90) * 90;
+            ang = ang % 360;
+            AABB box = get_component_aabb(rotated.x, rotated.y, c.width, c.height, ang);
+            rel_xmin = std::min(rel_xmin, box.xmin);
+            rel_xmax = std::max(rel_xmax, box.xmax);
+            rel_ymin = std::min(rel_ymin, box.ymin);
+            rel_ymax = std::max(rel_ymax, box.ymax);
+            has_movable = true;
+        }
+        if (!has_movable) return;
+
+        double tx_lo = b_xmin - rel_xmin;
+        double tx_hi = b_xmax - rel_xmax;
+        double ty_lo = b_ymin - rel_ymin;
+        double ty_hi = b_ymax - rel_ymax;
+        // Normal case (tx_lo <= tx_hi): exact 0-OOB interior interval.
+        // Oversized-group fallback (tx_lo > tx_hi): minimal-OOB centered interval [tx_hi, tx_lo].
+        tr.x = std::clamp(tr.x, std::min(tx_lo, tx_hi), std::max(tx_lo, tx_hi));
+        tr.y = std::clamp(tr.y, std::min(ty_lo, ty_hi), std::max(ty_lo, ty_hi));
+    };
+
     auto init_out_pop = [&](std::mt19937& rng_init) {
         std::vector<OutChromosome> pop(out_pop_size);
         std::uniform_real_distribution<> pos_dist_x(board_cx - board_half_x, board_cx + board_half_x);
@@ -1792,6 +1881,9 @@ py::dict run_ga_optimization(py::dict config_dict) {
                     pop[i].group_transforms[g].angle = angles[std::uniform_int_distribution<>(0, 3)(rng_init)];
                     int pool_size = static_cast<int>(group_solutions_pool[g].size());
                     pop[i].group_solution_indices[g] = std::uniform_int_distribution<>(0, pool_size - 1)(rng_init);
+                    if (has_board_bounds && board_oob_penalty > 0.0) {
+                        clamp_group_transform_to_board(pop[i].group_transforms[g], g, pop[i].group_solution_indices[g]);
+                    }
                 }
             }
             pop[i].comp_genes.resize(global_ctx_base.comps.size());
@@ -1806,7 +1898,10 @@ py::dict run_ga_optimization(py::dict config_dict) {
         return pop;
     };
 
-    std::mt19937 out_rng(201 + out_pop_size);
+    unsigned int out_seed = has_user_seed
+        ? ((user_seed_base ^ 0x85EBCA6Bu) * 2246822519u + static_cast<unsigned int>(out_pop_size))
+        : static_cast<unsigned int>(201 + out_pop_size);
+    std::mt19937 out_rng(out_seed);
     auto out_pop = init_out_pop(out_rng);
     int elite_size = std::max(1, out_pop_size / 10);
     std::vector<double> fitness_history;
@@ -1838,6 +1933,16 @@ py::dict run_ga_optimization(py::dict config_dict) {
 
             for (int i = 0; i < out_pop_size; ++i) {
                 cache[i].chromo.comp_genes = cache[i].ind.genes;
+                if (has_board_bounds && board_oob_penalty > 0.0) {
+                    for (size_t j = 0; j < cache[i].chromo.comp_genes.size(); ++j) {
+                        const auto& c = global_ctx_base.comps[j];
+                        if (c.is_fixed) continue;
+                        clamp_comp_to_board(cache[i].chromo.comp_genes[j].x,
+                                            cache[i].chromo.comp_genes[j].y,
+                                            c,
+                                            cache[i].chromo.comp_genes[j].angle);
+                    }
+                }
                 out_pop[i] = cache[i].chromo;
             }
         }
@@ -1949,7 +2054,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
 
         auto mutate_group = [&](OutChromosome& chromo, std::mt19937& rnd) {
             static int ang[] = {0,90,180,270};
-            double T = temperature(gen);
+            double T = use_annealed_softmax ? temperature(gen) : 1.0;
             for (size_t g=0; g<chromo.group_transforms.size(); ++g) {
                 if (groups[g].is_fixed) {
                     const auto& c = global_ctx_base.comps[groups[g].comp_indices[0]];
@@ -1962,30 +2067,45 @@ py::dict run_ga_optimization(py::dict config_dict) {
                 if (std::uniform_real_distribution<>(0,1)(rnd) < out_mutation_rate) {
                     chromo.group_transforms[g].x += std::normal_distribution<>(0, global_side*0.05)(rnd);
                     chromo.group_transforms[g].y += std::normal_distribution<>(0, global_side*0.05)(rnd);
-                    chromo.group_transforms[g].x = std::clamp(chromo.group_transforms[g].x,
-                        board_cx - board_half_x, board_cx + board_half_x);
-                    chromo.group_transforms[g].y = std::clamp(chromo.group_transforms[g].y,
-                        board_cy - board_half_y, board_cy + board_half_y);
+                    if (!(has_board_bounds && board_oob_penalty > 0.0)) {
+                        chromo.group_transforms[g].x = std::clamp(chromo.group_transforms[g].x,
+                            board_cx - board_half_x, board_cx + board_half_x);
+                        chromo.group_transforms[g].y = std::clamp(chromo.group_transforms[g].y,
+                            board_cy - board_half_y, board_cy + board_half_y);
+                    }
                 }
                 if (std::uniform_real_distribution<>(0,1)(rnd) < out_mutation_rate)
                     chromo.group_transforms[g].angle = ang[std::uniform_int_distribution<>(0,3)(rnd)];
 
                 if (std::uniform_real_distribution<>(0,1)(rnd) < out_mutation_rate) {
-                    const auto& scores = ema_scores[g];
                     int pool_size = static_cast<int>(group_solutions_pool[g].size());
-                    if (pool_size > 0 && static_cast<int>(scores.size()) == pool_size) {
-                        double min_s = *std::min_element(scores.begin(), scores.end());
-                        double eff_T = std::max(T, 1e-12);
-                        std::vector<double> probs(pool_size);
-                        double sum = 0.0;
-                        for (int k = 0; k < pool_size; ++k) {
-                            probs[k] = std::exp((min_s - scores[k]) / eff_T);
-                            sum += probs[k];
+                    if (pool_size > 0) {
+                        if (!use_annealed_softmax) {
+                            chromo.group_solution_indices[g] = std::uniform_int_distribution<>(0, pool_size - 1)(rnd);
+                        } else {
+                            const auto& scores = ema_scores[g];
+                            if (static_cast<int>(scores.size()) == pool_size) {
+                                double min_s = *std::min_element(scores.begin(), scores.end());
+                                double eff_T = std::max(T, 1e-12);
+                                std::vector<double> probs(pool_size);
+                                double sum = 0.0;
+                                for (int k = 0; k < pool_size; ++k) {
+                                    probs[k] = std::exp((min_s - scores[k]) / eff_T);
+                                    sum += probs[k];
+                                }
+                                if (sum > 0.0 && std::isfinite(sum)) {
+                                    for (int k = 0; k < pool_size; ++k) probs[k] /= sum;
+                                    std::discrete_distribution<int> dist(probs.begin(), probs.end());
+                                    chromo.group_solution_indices[g] = dist(rnd);
+                                } else {
+                                    chromo.group_solution_indices[g] = std::uniform_int_distribution<>(0, pool_size - 1)(rnd);
+                                }
+                            }
                         }
-                        for (int k = 0; k < pool_size; ++k) probs[k] /= sum;
-                        std::discrete_distribution<int> dist(probs.begin(), probs.end());
-                        chromo.group_solution_indices[g] = dist(rnd);
                     }
+                }
+                if (has_board_bounds && board_oob_penalty > 0.0) {
+                    clamp_group_transform_to_board(chromo.group_transforms[g], g, chromo.group_solution_indices[g]);
                 }
                 // -------------------------------------------------
             }
@@ -2015,31 +2135,10 @@ py::dict run_ga_optimization(py::dict config_dict) {
                 if (stage2_angle_mutation_rate > 0.0 && d01(rnd) < stage2_angle_mutation_rate) {
                     chromo.comp_genes[c_idx].angle = ang[ang_dist(rnd)];
                 }
-                if (has_board_bounds && board_oob_penalty > 0.0) {
-                    const auto& c = global_ctx_base.comps[c_idx];
-                    AABB box = get_component_aabb(0.0, 0.0, c.width, c.height, chromo.comp_genes[c_idx].angle);
-                    double hw = 0.5 * (box.xmax - box.xmin);
-                    double hh = 0.5 * (box.ymax - box.ymin);
-                    if (b_xmin + hw <= b_xmax - hw) {
-                        chromo.comp_genes[c_idx].x = std::clamp(chromo.comp_genes[c_idx].x,
-                            b_xmin + hw, b_xmax - hw);
-                    } else {
-                        chromo.comp_genes[c_idx].x = std::clamp(chromo.comp_genes[c_idx].x,
-                            board_cx - board_half_x, board_cx + board_half_x);
-                    }
-                    if (b_ymin + hh <= b_ymax - hh) {
-                        chromo.comp_genes[c_idx].y = std::clamp(chromo.comp_genes[c_idx].y,
-                            b_ymin + hh, b_ymax - hh);
-                    } else {
-                        chromo.comp_genes[c_idx].y = std::clamp(chromo.comp_genes[c_idx].y,
-                            board_cy - board_half_y, board_cy + board_half_y);
-                    }
-                } else {
-                    chromo.comp_genes[c_idx].x = std::clamp(chromo.comp_genes[c_idx].x,
-                        board_cx - board_half_x, board_cx + board_half_x);
-                    chromo.comp_genes[c_idx].y = std::clamp(chromo.comp_genes[c_idx].y,
-                        board_cy - board_half_y, board_cy + board_half_y);
-                }
+                clamp_comp_to_board(chromo.comp_genes[c_idx].x,
+                                    chromo.comp_genes[c_idx].y,
+                                    global_ctx_base.comps[c_idx],
+                                    chromo.comp_genes[c_idx].angle);
             }
         };
 
@@ -2073,7 +2172,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
         new_cache.resize(out_pop_size);
         #pragma omp parallel for
         for (int i = elite_size; i < out_pop_size; ++i) {
-            std::mt19937 thread_rng(static_cast<unsigned int>(i * 7919u + gen * 104729u + 0x9E3779B9u));
+            std::mt19937 thread_rng(static_cast<unsigned int>(i * 7919u + gen * 104729u + 0x9E3779B9u) ^ eval_seed_salt);
             IndCache ic;
             ic.chromo = new_pop_chromo[i];
             if (stage2) {
@@ -2090,7 +2189,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
             new_cache[i] = ic;
         }
 
-        if (!stage2) {
+        if (use_annealed_softmax && !stage2) {
             for (int i = elite_size; i < out_pop_size; ++i) {
                 const IndCache& icc = new_cache[i];
                 for (size_t g = 0; g < groups.size(); ++g) {
@@ -2112,7 +2211,7 @@ py::dict run_ga_optimization(py::dict config_dict) {
         for (int i = 0; i < refresh_count; ++i) {
             OutChromosome chromo;
             chromo.comp_genes = cache[i].ind.genes;
-            std::mt19937 r(static_cast<unsigned int>(i * 7919 + 2026));
+            std::mt19937 r(static_cast<unsigned int>(i * 7919 + 2026) ^ eval_seed_salt);
             cache[i].ind = evaluate_global(chromo, out_generations - 1, r, true);
         }
     }

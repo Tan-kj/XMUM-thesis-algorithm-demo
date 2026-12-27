@@ -40,7 +40,7 @@ DEFAULT_PARAMS_TEMPLATE: Dict[str, Any] = {
     "via_penalty": 25.0,
     "independent_via_penalty": 25.0,
     "board_hpwl_weight": 5.0,
-    "board_oob_penalty": 500.0,
+    "board_oob_penalty": 2000.0,
     "distance_weight": 0.5,
     "centripetal_factor": 0.15,
     "layout_score_cap_weight": 1.5,
@@ -262,7 +262,7 @@ def _kicad_worker(args_json_path: Path, result_json_path: Path) -> int:
     ignore_nets: Set[str] = {x.strip() for x in req.get("ignore_nets", []) if x.strip()}
     high_fanout_threshold = int(req.get("high_fanout_threshold", 25))
     grid_res = float(req.get("grid_res", 1.0))
-    oob_penalty = float(req.get("oob_penalty", 500.0))
+    oob_penalty = float(req.get("oob_penalty", 2000.0))
 
     board = pcbnew.LoadBoard(str(pcb_path))
     copper_layers = int(board.GetCopperLayerCount())
@@ -526,7 +526,7 @@ def convert_kicad_to_json(
     ignore_nets: Optional[List[str]] = None,
     high_fanout_threshold: int = 25,
     grid_res: float = 1.0,
-    oob_penalty: float = 500.0,
+    oob_penalty: float = 2000.0,
 ) -> Tuple[Path, Path, Path]:
     if not input_pcb.is_file():
         raise FileNotFoundError(f"Input KiCad PCB not found: {input_pcb}")
@@ -617,8 +617,8 @@ def main() -> int:
     parser.add_argument(
         "--oob-penalty",
         type=float,
-        default=500.0,
-        help="Soft out-of-bounds penalty weight written as board_oob_penalty in config.json (default: 500.0).",
+        default=2000.0,
+        help="Soft out-of-bounds penalty weight written as board_oob_penalty in config.json (default: 2000.0).",
     )
     parser.add_argument(
         "--_kicad-worker",
